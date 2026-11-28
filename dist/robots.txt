@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://spacardetailingllc.com/sitemap-index.xml
