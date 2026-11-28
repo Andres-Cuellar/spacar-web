@@ -1,0 +1,111 @@
+---
+import { testimonials, googleReviewsUrl, testimonialSourceUrl } from '../data/testimonials';
+const { standalone = false } = Astro.props;
+const rows = [testimonials.slice(0, 3), testimonials.slice(3, 6)];
+---
+<section id="testimonials" class:list={['testimonials-section', { 'testimonials-standalone': standalone }]} aria-labelledby="testimonials-title">
+  <div class="container testimonials-heading">
+    <div>
+      <p class="eyebrow">THE PEOPLE BEHIND THE SHINE</p>
+      <h2 id="testimonials-title">Great care.<br /><span>Lasting impressions.</span></h2>
+      <p>Selected five-star customer highlights. Review summaries; read the full feedback on Google.</p>
+    </div>
+    <div class="testimonials-actions">
+      <a class="text-link" href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">See reviews on Google ↗</a>
+      <button type="button" class="reviews-motion" aria-label="Pause reviews" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+    </div>
+  </div>
+  <div class="testimonials-rows">
+    {rows.map((row, rowIndex) => <div class="testimonials-window">
+      <div class:list={['testimonials-track', { 'testimonials-reverse': rowIndex === 1 }]}>
+        {[0,1].map(copy => <ul class="testimonials-group" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1}>
+          {row.map(review => <li class="testimonial-card">
+            <div class="testimonial-top"><span class="testimonial-stars" aria-label={`${review.rating} out of 5 stars`}>★★★★★</span><span class="testimonial-origin">Google</span></div>
+            <p class="testimonial-summary">{review.summary}</p>
+            <div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">{review.initials}</span><div><h3>{review.name}</h3><p>Customer review highlight</p></div></div>
+          </li>)}
+        </ul>)}
+      </div>
+    </div>)}
+  </div>
+  <div class="container review-invitation">
+    <div><p class="eyebrow">YOUR EXPERIENCE MATTERS</p><h3>How was your SpaCar detail?</h3><p>Tell us how it went. Every experience helps us improve.</p></div>
+    <a class="button" href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">Leave a Google review <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="container testimonial-attribution">Selected summaries of Google reviews published on <a href={testimonialSourceUrl} target="_blank" rel="noopener noreferrer">SpaCar’s previous website</a>. Ratings refer to the individual reviews shown.</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.testimonials-section').forEach(section => {
+    const button = section.querySelector<HTMLButtonElement>('.reviews-motion')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const tracks = Array.from(section.querySelectorAll<HTMLElement>('.testimonials-track'));
+    const refreshLoop = () => {
+      tracks.forEach(track => {
+        const group = track.firstElementChild as HTMLElement;
+        const viewport = track.parentElement!;
+        const distance = group.getBoundingClientRect().width;
+        if (!distance) return;
+        const copies = reducedMotion.matches ? 1 : Math.max(2, Math.ceil(viewport.clientWidth / distance) + 2);
+        while (track.children.length > copies) track.lastElementChild!.remove();
+        while (track.children.length < copies) {
+          const duplicate = group.cloneNode(true) as HTMLElement;
+          duplicate.setAttribute('aria-hidden', 'true');
+          duplicate.inert = true;
+          track.append(duplicate);
+        }
+        track.style.setProperty('--review-loop-distance', `${distance}px`);
+        track.toggleAttribute('data-loop-ready', !reducedMotion.matches);
+      });
+    };
+    const observer = new ResizeObserver(refreshLoop);
+    tracks.forEach(track => {
+      observer.observe(track.parentElement!);
+      observer.observe(track.firstElementChild!);
+    });
+    reducedMotion.addEventListener('change', refreshLoop);
+    refreshLoop();
+    window.addEventListener('pagehide', () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', refreshLoop);
+    }, { once: true });
+    button.addEventListener('click', () => {
+      const paused = section.classList.toggle('reviews-paused');
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', paused ? 'Resume reviews' : 'Pause reviews');
+      button.querySelector('span')!.textContent = paused ? '▶' : 'Ⅱ';
+    });
+  });
+</script>
+<style>
+.testimonials-section{padding:80px 0;background:#101010;border-block:1px solid #ffffff18;overflow:hidden;scroll-margin-top:100px;}
+.testimonials-standalone{padding-top:40px;}
+.testimonials-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:36px;}
+h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 20px;}h2 span{color:#36c3ff;}
+.testimonials-heading>div>p:last-child{max-width:490px;color:#aaa;font-size:13px;line-height:1.8;}
+.testimonials-actions{display:flex;align-items:center;gap:20px;flex-shrink:0;}
+.reviews-motion{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffff35;border-radius:50%;background:transparent;color:white;cursor:pointer;}
+.reviews-motion:focus-visible{outline:2px solid #ff299b;outline-offset:4px;}
+.testimonials-rows{display:grid;gap:18px;}
+.testimonials-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.testimonials-track{display:flex;width:max-content;animation:testimonial-travel 46s linear infinite;animation-play-state:paused;will-change:transform;}
+.testimonials-track[data-loop-ready]{animation-play-state:running;}
+.testimonials-reverse{animation-direction:reverse;animation-duration:52s;}
+.testimonials-group{display:flex;gap:18px;list-style:none;padding:0 9px;margin:0;flex-shrink:0;}
+.testimonial-card{width:350px;flex-shrink:0;padding:25px;border:1px solid #ffffff22;border-radius:18px;background:linear-gradient(145deg,#1c1c1c,#141414);transition:border-color .2s;}
+.testimonial-card:hover{border-color:#36c3ff80;}
+.testimonial-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;}
+.testimonial-stars{font-size:17px;letter-spacing:3px;color:#36c3ff;}.testimonials-reverse .testimonial-stars{color:#ff299b;}
+.testimonial-origin{font-size:11px;color:#aaa;}
+.testimonial-summary{font-size:14px;line-height:1.75;color:#ddd;min-height:75px;margin:0 0 24px;}
+.testimonial-author{display:flex;align-items:center;gap:12px;}
+.testimonial-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#36c3ff18;color:#36c3ff;font-size:12px;border:1px solid #36c3ff35;}
+.testimonials-reverse .testimonial-avatar{background:#ff299b18;color:#ff299b;border-color:#ff299b35;}
+h3{font-size:13px;line-height:1.4;margin:0;}.testimonial-author p{font-size:10px;color:#888;margin:4px 0 0;}
+.review-invitation{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:38px;padding-top:32px;border-top:1px solid #ffffff20;}
+.review-invitation h3{font-size:clamp(22px,2.5vw,30px);margin:10px 0;letter-spacing:-.03em;}.review-invitation p:last-child{color:#aaa;font-size:13px;line-height:1.7;}
+.testimonial-attribution{font-size:10px;color:#777;line-height:1.7;margin-top:22px;}.testimonial-attribution a{text-decoration:underline;}
+.reviews-paused .testimonials-track[data-loop-ready]{animation-play-state:paused;}
+@keyframes testimonial-travel{from{transform:translate3d(0,0,0);}to{transform:translate3d(calc(-1 * var(--review-loop-distance, 0px)),0,0);}}
+@media(max-width:767px){.testimonials-section{padding:48px 0}.testimonials-heading{align-items:flex-start;flex-direction:column;gap:20px}.testimonials-actions{width:100%;justify-content:space-between}.testimonial-card{width:290px;padding:20px}.testimonials-window{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}.review-invitation{align-items:flex-start;flex-direction:column}.review-invitation .button{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.testimonials-track{animation:none;width:auto;will-change:auto;}.testimonials-group[aria-hidden="true"],.reviews-motion{display:none}.testimonials-window{overflow-x:auto;mask-image:none}.testimonials-group{padding:0 20px}.testimonial-card{transition:none}}
+</style>

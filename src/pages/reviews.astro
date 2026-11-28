@@ -1,38 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import { business } from "../data/site";
+import Testimonials from "../components/Testimonials.astro";
 ---
-
-<Layout
-  title="SpaCar Detailing Customer Experiences"
-  description="Connect with SpaCar Detailing to explore our work or share feedback about your mobile detailing experience."
-  noindex
->
-  <PageHero
-    title="The shine is personal."
-    eyebrow="CUSTOMER EXPERIENCES"
-    intro="Real cars. Real care. We’re preparing a collection of verified customer feedback and actual SpaCar results."
-  />
-  <section class="section-space">
-    <div class="container">
-      <div class="review-placeholder">
-        <p class="eyebrow">SEE MORE OF SPACAR</p>
-        <h2>Follow the details.</h2>
-        <p>
-          Explore our social channels or contact the team to ask about work
-          relevant to your vehicle. Verified reviews will be added here once the
-          source and display details are confirmed.
-        </p>
-        <a
-          class="button"
-          href={business.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit our Instagram
-        </a>
-      </div>
-    </div>
-  </section>
+<Layout title="Customer Reviews | SpaCar Detailing Orlando & Clermont" description="Explore selected SpaCar customer review highlights and share your own mobile detailing experience on Google.">
+  <PageHero title="The shine is personal." eyebrow="CUSTOMER EXPERIENCES" intro="Customer feedback on the care, communication and finish that make a SpaCar visit." compact action={false} />
+  <Testimonials standalone />
 </Layout>

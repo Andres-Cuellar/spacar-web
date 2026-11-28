@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalContent from '../components/LegalContent.astro';
+import { business } from '../data/site';
+---
+<Layout title="Terms & SMS Program | Spa Car Detailing LLC" description="Review Spa Car Detailing LLC website and service terms, booking information, optional SMS programs, message frequency and STOP and HELP instructions.">
+  <PageHero title="Terms & Conditions" eyebrow="SPA CAR DETAILING LLC" intro="Last updated: November 28, 2026" compact action={false} />
+  <LegalContent>
+    <p>These terms apply to the Spa Car Detailing LLC website and related service inquiries and communications. Please review any additional appointment, payment or membership terms presented before completing a booking or enrollment.</p>
+    <h2>Service information and appointments</h2>
+    <p>SpaCar provides mobile vehicle detailing in its confirmed service area. Package prices are starting prices for the stated vehicle category. Vehicle condition, eligibility, access, service location and availability must be confirmed with the team. Descriptions and illustrative images do not guarantee identical results for every vehicle.</p>
+    <p>Sending a contact form is an inquiry and does not confirm an appointment. A reservation is subject to confirmation through the booking system or the SpaCar team. Review the deposit, payment, cancellation and rescheduling terms shown in your calendar before completing a reservation. Contact the team if calendar pricing or duration differs from the package you intended to book.</p>
+    <h2>Membership inquiries</h2>
+    <p>A membership inquiry does not enroll you in a plan or authorize recurring charges. Review and accept the specific enrollment, recurring billing, visit, cancellation and promotional terms before joining. Contact us to confirm current plan availability and eligibility.</p>
+    <h2>SMS program: Spa Car Detailing LLC</h2>
+    <p><strong>Program name:</strong> Spa Car Detailing LLC Appointment &amp; Service Updates and Promotional Offers.</p>
+    <p>With your separate opt-in, we may send appointment reminders and service updates, promotional offers, or both. Service-related SMS and promotional SMS consent are collected separately and are not preselected. Promotional consent is not a condition of purchasing a service.</p>
+    <p><strong>Message frequency:</strong> Appointment and service message frequency depends on your bookings and requests. Promotional message frequency varies. Msg &amp; data rates may apply.</p>
+    <p><strong>Opt out:</strong> Reply STOP to the number that sent the message to stop SMS communications. You may receive a confirmation of your opt-out. To receive messages again, opt in through the applicable form or contact the team.</p>
+    <p><strong>Help:</strong> Reply HELP for help, email <a href={`mailto:${business.email}`}>{business.email}</a>, or call <a href={business.call}>{business.phone}</a>. Carriers are not liable for delayed or undelivered messages.</p>
+    <p>You must provide a phone number you are authorized to use and notify us if that number changes. SMS delivery depends on your carrier and network availability. Please do not send payment credentials or other sensitive information by SMS.</p>
+    <h2>Email communications</h2>
+    <p>Promotional email consent is a separate optional choice. Unsubscribe anytime using the link in an email or contact us directly. Your marketing preferences do not prevent you from contacting us about a service.</p>
+    <h2>Privacy</h2>
+    <p>Our <a href="/privacy/">Privacy Policy</a> explains our handling of contact and booking information, mobile information, consent data, cookies and communication preferences.</p>
+    <h2>Website use and third-party services</h2>
+    <p>Use this website lawfully and provide accurate information. Booking, payment, chat and form providers operate their own systems; availability may be interrupted. Contact us if an embedded service does not load or if you need assistance. Logos identify vehicle makes and do not imply manufacturer affiliation.</p>
+    <h2>Updates and contact</h2>
+    <p>We may update these terms and display the latest revision date on this page. Contact Spa Car Detailing LLC at <a href={`mailto:${business.email}`}>{business.email}</a> or <a href={business.call}>{business.phone}</a> with questions.</p>
+  </LegalContent>
+</Layout>

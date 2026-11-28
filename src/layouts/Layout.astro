@@ -214,7 +214,8 @@ const navigation = [
         </div>
         <div class="footer-bottom">
           <p>© {new Date().getFullYear()} Spa Car Detailing LLC</p>
-          <p>Made for the details.</p>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms</a>
           <a href="#main">Back to top ↑</a>
         </div>
       </div>
@@ -225,6 +226,11 @@ const navigation = [
       <a href="/book/">Book a detail</a>
     </nav>
     <script src="../scripts/site.ts"></script>
+    <script>
+      import { getWebsiteAttribution } from '../lib/crm-attribution';
+      getWebsiteAttribution();
+    </script>
+    <script is:inline src="https://api.gstf.us/js/form_embed.js" defer></script>
     <script is:inline type="module">
       import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js';
       Typebot.initBubble({

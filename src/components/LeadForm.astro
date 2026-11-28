@@ -1,0 +1,87 @@
+---
+import { leadForm } from '../data/crm';
+const { title = 'Not ready to book? Let’s talk.', intro = 'Tell us about your vehicle and the care you need. Send the team a message without choosing an appointment.', sectionId = 'contact-form' } = Astro.props;
+---
+<section id={sectionId} class="lead-section section-space" aria-labelledby={`${sectionId}-title`}>
+  <div class="container lead-layout">
+    <div class="lead-intro">
+      <p class="eyebrow">CONTACT THE SPACAR TEAM</p>
+      <h2 id={`${sectionId}-title`}>{title}</h2>
+      <p>{intro}</p>
+      <p class="lead-request-context" data-lead-context hidden></p>
+      <p class="lead-legal"><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+    </div>
+    <div class="lead-form-panel">
+      <iframe
+        src={`${leadForm.url}?source=website`}
+        style="width:100%;height:1033px;border:none;border-radius:8px"
+        id={`inline-${leadForm.id}`}
+        data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+        data-activation-type="alwaysActivated" data-activation-value=""
+        data-deactivation-type="neverDeactivate" data-deactivation-value=""
+        data-form-name="Contact Form" data-height="1033"
+        data-layout-iframe-id={`inline-${leadForm.id}`} data-form-id={leadForm.id}
+        data-cookie-consent="true" data-cookie-consent-provider="auto"
+        title="Contact SpaCar Detailing" data-ghl-lead-form
+      ></iframe>
+      <p class="lead-legal">Read our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+      <p class="lead-direct">Form not displaying? <a data-lead-direct href={`${leadForm.url}?source=website`} target="_blank" rel="noopener noreferrer">Open contact form ↗</a></p>
+    </div>
+  </div>
+</section>
+<script>
+  import { leadForm } from '../data/crm';
+  import { packages } from '../data/site';
+  import { withWebsiteAttribution } from '../lib/crm-attribution';
+  const frame = document.querySelector<HTMLIFrameElement>('[data-ghl-lead-form]');
+  const direct = document.querySelector<HTMLAnchorElement>('[data-lead-direct]');
+  const context = document.querySelector<HTMLElement>('[data-lead-context]');
+  function updateLeadForm(selection?: string) {
+    if (!frame) return;
+    const params = new URLSearchParams(location.search);
+    const chosen = selection ?? params.get('package') ?? (params.get('membership') ? `Membership: ${params.get('membership')}` : '');
+    const url = new URL(withWebsiteAttribution(leadForm.url));
+    if (packages.some(p => p.name === chosen)) {
+      url.searchParams.set(leadForm.serviceQueryKey, chosen === 'Silver Package' ? 'Silver package' : chosen);
+    } else if (/^Membership: (Essential|Plus|Elite)$/.test(chosen)) {
+      url.searchParams.set(leadForm.messageQueryKey, `Please contact me about ${chosen}.`);
+    }
+    if (context) {
+      context.hidden = !chosen;
+      context.textContent = chosen ? `Your inquiry: ${chosen}` : '';
+    }
+    if (frame.getAttribute('src') !== url.toString()) frame.src = url.toString();
+    if (direct) direct.href = url.toString();
+  }
+  // Center the sticky copy within the space below the persistent header.
+  const intro = document.querySelector<HTMLElement>('.lead-intro');
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (intro) {
+    const centerIntro = () => {
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      const top = Math.max(headerHeight + 24, (window.innerHeight + headerHeight - intro.getBoundingClientRect().height) / 2);
+      intro.style.setProperty('--lead-sticky-top', `${top}px`);
+    };
+    const observer = new ResizeObserver(centerIntro);
+    observer.observe(intro);
+    if (header) observer.observe(header);
+    window.addEventListener('resize', centerIntro, { passive: true });
+    centerIntro();
+  }
+  updateLeadForm();
+  document.addEventListener('spacar:booking-selection', (event) => updateLeadForm((event as CustomEvent<string>).detail));
+</script>
+<style>
+.lead-section{background:#151515;scroll-margin-top:100px;border-block:1px solid #ffffff18;}
+.lead-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:start;}
+.lead-intro{position:sticky;top:var(--lead-sticky-top,150px);align-self:start;}
+.lead-intro h2{font-size:clamp(28px,3vw,44px);line-height:1.12;margin:16px 0 20px;}
+.lead-intro>p:not(.eyebrow){line-height:1.8;color:#bbb;font-size:14px;}
+.lead-form-panel{min-width:0;background:#fff;border-radius:12px;padding:12px;}
+.lead-legal,.lead-direct{font-size:12px;line-height:1.7;margin:14px 0;}
+.lead-form-panel .lead-legal,.lead-form-panel .lead-direct{color:#444;padding-inline:12px;}
+.lead-legal a,.lead-direct a{text-decoration:underline;text-underline-offset:3px;}
+.lead-intro .lead-legal a{color:#36c3ff;}
+.lead-request-context{border-left:2px solid #36c3ff;padding-left:14px;}
+@media(max-width:767px){.lead-intro{position:static;}.lead-layout{grid-template-columns:1fr;gap:24px}.lead-form-panel{padding:4px}.lead-section{scroll-margin-top:80px}}
+</style>

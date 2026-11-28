@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalContent from '../components/LegalContent.astro';
+import { business } from '../data/site';
+---
+<Layout title="Privacy Policy | Spa Car Detailing LLC" description="Learn how Spa Car Detailing LLC handles contact details, booking information, website data and optional SMS and email communications.">
+  <PageHero title="Privacy Policy" eyebrow="SPA CAR DETAILING LLC" intro="Last updated: November 28, 2026" compact action={false} />
+  <LegalContent>
+    <p>This Privacy Policy explains how Spa Car Detailing LLC (SpaCar Detailing, “we,” “us,” or “our”) handles information collected through our website, contact forms, booking calendars, chat and communications.</p>
+    <h2>Information we collect</h2>
+    <p>When you contact us or request service, we may collect your first and last name, mobile phone number, email address, vehicle type, requested service, ZIP code, service address and any message you choose to provide. Booking and payment providers may collect additional details needed to process your appointment or payment.</p>
+    <p>Our website may also collect browser and device information, pages visited and campaign attribution parameters such as utm_source and utm_campaign. Website inquiries are identified with source = website. We do not ask you to include sensitive information in an inquiry or chat message.</p>
+    <h2>How we use information</h2>
+    <ul><li>Respond to your inquiries and confirm service eligibility and coverage.</li><li>Arrange, manage and provide detailing appointments and customer support.</li><li>Send appointment reminders or service updates when you have opted in to SMS communications.</li><li>Send promotional SMS messages or email offers only according to your separate communication preferences.</li><li>Maintain records of requests, bookings and consent, improve the website and measure advertising performance.</li></ul>
+    <h2>SMS privacy and mobile information</h2>
+    <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</strong></p>
+    <p>Service-related SMS consent, promotional SMS consent and promotional email consent are separate choices. Promotional consent is not a condition of purchasing a service. You may leave optional consent boxes unchecked.</p>
+    <h2>Your communication choices</h2>
+    <p>For SMS, reply STOP to opt out or HELP for help. Msg &amp; data rates may apply. Message frequency varies according to your appointments and the program you choose. You can also contact us at <a href={`mailto:${business.email}`}>{business.email}</a> or <a href={business.call}>{business.phone}</a>. For marketing email, use the unsubscribe link in the email or contact us directly.</p>
+    <h2>Booking, contact forms and chat</h2>
+    <p>Our contact forms and appointment calendars use GoHighLevel through api.gstf.us. Our website also uses Typebot for chat. Information you submit is handled through these services to respond to your request. Payment information is processed by the payment provider shown during booking; do not send card details through the contact form or chat.</p>
+    <h2>Cookies and advertising technologies</h2>
+    <p>The website uses Google Ads tags and the Meta Pixel to measure visits and advertising performance. These providers may use cookies or similar technologies to collect browser, device and interaction information. Your browser settings and any available consent controls can help you manage these technologies. Blocking cookies or scripts may affect embedded forms, calendars or chat.</p>
+    <h2>Retention, security and your requests</h2>
+    <p>We retain information as needed to respond to inquiries, provide services, maintain business and consent records, and meet applicable obligations. No website or communication system is completely secure. Contact us to request access, correction or deletion of your information; some records may need to be retained for business or legal reasons.</p>
+    <h2>Children and external websites</h2>
+    <p>Our services and website are intended for adults arranging vehicle care. We do not knowingly solicit personal information from children under 13. External services and linked websites have their own privacy practices.</p>
+    <h2>Changes and contact</h2>
+    <p>We may update this policy and will display the latest revision date on this page. Questions about privacy can be sent to Spa Car Detailing LLC at <a href={`mailto:${business.email}`}>{business.email}</a> or <a href={business.call}>{business.phone}</a>.</p>
+    <p>See also our <a href="/terms/">Terms</a>.</p>
+  </LegalContent>
+</Layout>
