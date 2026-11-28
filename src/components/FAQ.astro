@@ -1,0 +1,18 @@
+---
+import { faqs } from "../data/site";
+const { limit = 4 } = Astro.props;
+---
+
+<div class="faq-list">
+  {faqs.slice(0, limit).map((f) => (
+    <details>
+      <summary>
+        {f.q}
+        <span aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-answer">
+        <p>{f.a}</p>
+      </div>
+    </details>
+  ))}
+</div>

@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<Layout title="Page Not Found | SpaCar Detailing" noindex>
+  <PageHero
+    title="A little off the route."
+    eyebrow="PAGE NOT FOUND"
+    intro="This page isn’t here. Let’s get you back to the care your vehicle deserves."
+    action={false}
+  />
+  <div class="container section-space">
+    <a class="button" href="/">
+      Back to SpaCar
+    </a>
+  </div>
+</Layout>

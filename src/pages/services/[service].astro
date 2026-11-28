@@ -1,0 +1,153 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Catalog from "../../components/Catalog.astro";
+import FAQ from "../../components/FAQ.astro";
+import Memberships from "../../components/Memberships.astro";
+import BookingCTA from "../../components/BookingCTA.astro";
+import { services, packages } from "../../data/site";
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { service: service.slug },
+    props: { service },
+  }));
+}
+const { service } = Astro.props;
+const description = `Explore SpaCar ${service.name.toLowerCase()} in Orlando and Clermont. Compare package inclusions, starting prices and at-home appointment options.`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.name,
+  provider: { "@id": "https://spacardetailingllc.com/#business" },
+  areaServed: ["Orlando, FL", "Clermont, FL"],
+  ...(service.category !== "Interior"
+    ? {
+        offers: packages
+          .filter((p) => p.category === service.category)
+          .map((p) => ({
+            "@type": "Offer",
+            name: p.name,
+            url: `https://spacardetailingllc.com/book/?package=${encodeURIComponent(p.name)}`,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "USD",
+              minPrice: p.price,
+            },
+          })),
+      }
+    : {}),
+};
+---
+
+<Layout
+  title={`${service.name} Orlando & Clermont | SpaCar`}
+  description={description}
+>
+  <div class="service-page">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <PageHero
+      title={service.title}
+      eyebrow={service.name.toUpperCase()}
+      intro={
+        service.category === "Interior"
+          ? "Interior care included in Silver, Gold and Platinum packages."
+          : "Compare packages, starting prices and vehicle options. We come to your driveway."
+      }
+      compact
+      action={false}
+    />
+    <nav class="container service-navigation" aria-label="Detailing services">
+      {services.map((item) => <a href={`/services/${item.slug}/`} aria-current={item.slug === service.slug ? "page" : undefined}>{item.name}</a>)}
+    </nav>
+    <section class="service-packages">
+      <div class="container">
+        <div class="section-heading service-packages-heading">
+          <h2>Choose your package</h2>
+        </div>
+        <Catalog
+          category={
+            service.category === "Interior" ? "Detailing" : service.category
+          }
+        />
+        <a class="text-link" href="/pricing/">
+          Compare all packages <span>+</span>
+        </a>
+      </div>
+    </section>
+    <section class="section-space">
+      <div class="container service-intro">
+        <div data-reveal>
+          <p class="eyebrow">{service.label.toUpperCase()}</p>
+          <h2>
+            Considered care.
+            <br />
+            <span class="text-cyan">A remarkable finish.</span>
+          </h2>
+          <ul class="inclusions">
+            {service.includes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p>{service.duration}</p>
+          {service.slug === "interior-detailing" && (
+            <p class="editorial-note">
+              Interior care is included in our detailing packages. Starting from
+              $150 refers to the Silver sedan package, not a standalone
+              interior-only service.
+            </p>
+          )}
+          {service.category === "Ceramic" && (
+            <p class="editorial-note">
+              Single-step polish is not full paint correction. Protection
+              longevity depends on care and conditions; confirm product,
+              aftercare and suitability with the team. SUV ceramic pricing
+              requires a quote.
+            </p>
+          )}
+        </div>
+        <div data-reveal>
+          <img
+            src={service.image}
+            width="1100"
+            height="750"
+            alt="Editorial automotive care photography"
+          />
+          <p class="photo-note">
+            Editorial image, not a SpaCar customer result.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="section-space areas-section">
+      <div class="container content-grid">
+        <div class="content-block">
+          <p class="eyebrow">AT HOME IN CENTRAL FLORIDA</p>
+          <h2>We bring the care to you.</h2>
+          <p>
+            Request service in{" "}
+            <a class="text-cyan" href="/areas/orlando-fl/">
+              Orlando
+            </a>
+            ,{" "}
+            <a class="text-cyan" href="/areas/clermont-fl/">
+              Clermont
+            </a>{" "}
+            and nearby communities. Coverage and appointment availability are
+            confirmed for your address.
+          </p>
+          <a class="text-link" href="/service-areas/">
+            Check service areas <span>+</span>
+          </a>
+        </div>
+        <div>
+          <FAQ limit={3} />
+          <a class="text-link" href="/faq/">
+            More questions answered <span>+</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <Memberships />
+    <BookingCTA />
+  </div>
+</Layout>

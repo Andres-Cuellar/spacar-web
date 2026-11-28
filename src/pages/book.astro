@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { packages, business } from '../data/site';
+---
+<Layout title="Book Mobile Detailing Orlando & Clermont | SpaCar" description="Choose your SpaCar package and book through our online calendar. Mobile detailing and ceramic coating in Orlando and Clermont.">
+  <PageHero title="Your next detail starts here." eyebrow="BOOK YOUR SPACAR VISIT" intro="Choose your package, then select an available appointment in our booking calendar." compact action={false} />
+  <section class="booking-calendar-section">
+    <div class="container">
+      <label class="calendar-package-label" for="booking-package">Choose your package</label>
+      <select id="booking-package" class="calendar-package-select">
+        <option value="">Select a package</option>
+        {packages.map(p => <option value={p.name}>{p.name} — from ${p.price}</option>)}
+        <optgroup label="Monthly memberships">{['Essential','Plus','Elite'].map(plan => <option value={`Membership: ${plan}`}>Membership: {plan}</option>)}</optgroup>
+      </select>
+      <p id="calendar-status" class="calendar-status" aria-live="polite">Select a package to see its booking calendar.</p>
+      <div id="calendar-container" hidden>
+        <p class="calendar-direct">Calendar not displaying? <a id="calendar-direct" href="https://api.gstf.us" target="_blank" rel="noopener noreferrer">Open booking calendar ↗</a></p>
+        <iframe id="spacar-booking-calendar" title="SpaCar appointment booking calendar" allow="payment" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div id="calendar-contact" class="calendar-contact" hidden>
+        <p id="calendar-contact-copy"></p>
+        <a class="button" href={business.call}>Call {business.phone}</a>
+        <a class="button button-outline" id="calendar-contact-sms" href={business.sms}>Text the SpaCar team</a>
+      </div>
+      <p class="calendar-help">Need help choosing? <a href={business.call}>Call {business.phone}</a> or <a href={business.sms}>text us</a>.</p>
+    </div>
+  </section>
+  <script is:inline src="https://api.gstf.us/js/form_embed.js" defer></script>
+</Layout>
+<script>
+  import { bookingCalendars, bookingBaseUrl } from '../data/booking';
+  const select = document.querySelector<HTMLSelectElement>('#booking-package')!;
+  const container = document.querySelector<HTMLElement>('#calendar-container')!;
+  const frame = document.querySelector<HTMLIFrameElement>('#spacar-booking-calendar')!;
+  const direct = document.querySelector<HTMLAnchorElement>('#calendar-direct')!;
+  const status = document.querySelector<HTMLElement>('#calendar-status')!;
+  const contact = document.querySelector<HTMLElement>('#calendar-contact')!;
+  const contactCopy = document.querySelector<HTMLElement>('#calendar-contact-copy')!;
+  const sms = document.querySelector<HTMLAnchorElement>('#calendar-contact-sms')!;
+  function showCalendar() {
+    const name = select.value;
+    const id = bookingCalendars[name];
+    container.hidden = !id;
+    contact.hidden = !name || !!id;
+    if (id) {
+      const url = bookingBaseUrl + id;
+      if (frame.getAttribute('src') !== url) { frame.style.height = '1000px'; frame.src = url; }
+      frame.title = `Book ${name}`;
+      direct.href = url;
+      status.textContent = `${name} · Choose an available appointment below.`;
+    } else {
+      frame.removeAttribute('src');
+      status.textContent = name ? `${name} · Contact the team to arrange your visit.` : 'Select a package to see its booking calendar.';
+      contactCopy.textContent = name.startsWith('Membership:') ? 'Contact the SpaCar team to discuss membership availability and enrollment.' : name === 'Exterior Ceramic Coating (Cars)' ? 'Please contact SpaCar to schedule the car ceramic package starting from $700. The online ceramic calendar currently lists pickup pricing.' : 'Please contact the SpaCar team to schedule your three-row SUV detail.';
+      sms.href = `sms:+18432467487?body=${encodeURIComponent(`Hi SpaCar, I would like to book ${name}.`)}`;
+    }
+    const params = new URLSearchParams(location.search);
+    params.delete('membership');
+    if (name.startsWith('Membership: ')) { params.delete('package'); params.set('membership', name.slice(12)); }
+    else if (name) params.set('package', name);
+    else params.delete('package');
+    history.replaceState(null, '', `${location.pathname}${params.size ? '?' + params.toString() : ''}`);
+  }
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('package') || (params.get('membership') ? `Membership: ${params.get('membership')}` : '');
+  if (Array.from(select.options).some(option => option.value === requested)) select.value = requested;
+  select.addEventListener('change', showCalendar);
+  showCalendar();
+</script>
+<style>
+.booking-calendar-section{padding:16px 0 60px;}
+.calendar-package-label{display:block;margin-bottom:10px;font-size:14px;}
+.calendar-package-select{width:100%;max-width:760px;padding:14px;border:1px solid #ffffff40;border-radius:10px;background:#191919;color:white;font:inherit;}
+.calendar-status,.calendar-help,.calendar-direct{font-size:13px;line-height:1.7;margin:16px 0;color:#bbb;}
+.calendar-direct a,.calendar-help a{color:#36c3ff;text-decoration:underline;}
+#calendar-container{margin-top:20px;}
+iframe{display:block;width:100%;height:1000px;border:none;background:white;border-radius:12px;}
+.calendar-contact{padding:24px;background:#191919;border:1px solid #ffffff25;border-radius:12px;}
+.calendar-contact p{margin-bottom:20px;}
+.calendar-contact .button{margin:0 12px 12px 0;}
+</style>

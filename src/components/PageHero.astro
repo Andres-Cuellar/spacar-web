@@ -1,0 +1,31 @@
+---
+const {
+  title,
+  intro,
+  eyebrow = "PRECISION ENGINEERED SHINE",
+  action = true,
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={["page-hero", { "page-hero-compact": compact }]}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>
+        {eyebrow === "PRECISION ENGINEERED SHINE" ? "SpaCar" : eyebrow}
+      </span>
+    </nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 data-reveal={compact ? undefined : true}>{title}</h1>
+    <p class="page-intro" data-reveal={compact ? undefined : true}>
+      {intro}
+    </p>
+    {action && (
+      <a class="button" href="/book/">
+        Book your detail
+      </a>
+    )}
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Catalog from "../components/Catalog.astro";
+import Memberships from "../components/Memberships.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+---
+
+<Layout
+  title="Mobile Detailing Prices Orlando & Clermont | SpaCar"
+  description="Compare all eight SpaCar detailing packages. Silver from $150, Gold from $200, Platinum from $350 and ceramic coating from $700."
+>
+  <PageHero
+    title="Exceptional care. Clear starting prices."
+    compact
+    action={false}
+    eyebrow="PACKAGES & PRICING"
+    intro="Eight packages. Defined inclusions. Choose your vehicle’s next refresh, reset or protective finish."
+  />
+  <section class="service-packages">
+    <div class="container">
+      <Catalog filters />
+      <p class="editorial-note">
+        All amounts are starting prices in USD. Vehicle eligibility matters:
+        Silver is for sedans; Gold is for pickups and 3-row SUVs. Ceramic
+        pricing is supplied for cars and pickups only. Contact us for uncertain
+        vehicle classifications and final pricing.
+      </p>
+    </div>
+  </section>
+  <Memberships />
+  <BookingCTA />
+</Layout>

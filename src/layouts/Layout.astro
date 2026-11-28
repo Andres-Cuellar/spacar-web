@@ -1,0 +1,241 @@
+---
+import "../styles/global.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/syne/500.css";
+import "@fontsource/syne/600.css";
+import "@fontsource/syne/700.css";
+import "@fontsource/syne/800.css";
+import Brand from "../components/Brand.astro";
+import { business, services } from "../data/site";
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
+}
+const {
+  title = "Mobile Car Detailing Orlando & Clermont | SpaCar",
+  description = "Mobile detailing at your home in Orlando and Clermont. Packages starting from $150 and same-day ceramic coating. Request your SpaCar appointment.",
+  noindex = false,
+  image = "/images/social/default.jpg",
+  imageAlt = "SpaCar Detailing — Mobile detailing in Orlando and Clermont",
+} = Astro.props;
+const current = Astro.url.pathname;
+const navigation = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/service-areas/", label: "Service areas" },
+  { href: "/memberships/", label: "Memberships" },
+  { href: "/about/", label: "About" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18475050637"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18475050637');
+    </script>
+    <script is:inline>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+      }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init','960066599970405');
+      fbq('track','PageView');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={new URL(current, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(current, Astro.site)} />
+    <meta
+      property="og:image"
+      content={new URL(image, Astro.site)}
+    />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="SpaCar Detailing" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://spacardetailingllc.com/#business",
+        name: business.name,
+        legalName: "Spa Car Detailing LLC",
+        url: "https://spacardetailingllc.com/",
+        telephone: "+1-843-246-7487",
+        email: business.email,
+        description:
+          "Mobile car detailing serving the Orlando and Clermont area.",
+        areaServed: ["Orlando, FL", "Clermont, FL"],
+        sameAs: [business.instagram, business.facebook],
+      })}
+    />
+  </head>
+  <body>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=960066599970405&amp;ev=PageView&amp;noscript=1" /></noscript>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <Brand />
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <a
+              href={item.href}
+              aria-current={current === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <a class="header-phone" href={business.call}>
+            {business.phone}
+          </a>
+          <a class="button button-small" href="/book/">
+            Book a detail
+          </a>
+          <button
+            class="menu-toggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <nav
+        id="mobile-menu"
+        class="mobile-menu"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        {navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+        <a href="/faq/">FAQ</a>
+        <a href="/book/">Book a detail</a>
+        <a href={business.call}>{business.phone}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <Brand />
+            <p class="footer-tagline">Precision Engineered Shine</p>
+          </div>
+          <p>
+            Extraordinary care.
+            <br />
+            <span class="text-muted">Right in your driveway.</span>
+          </p>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <p class="eyebrow">LET’S TALK DETAILING</p>
+            <a class="footer-contact" href={business.call}>
+              {business.phone}
+            </a>
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+            <p>
+              Orlando, FL · Mobile service
+              <br />
+              Serving Orlando & Clermont
+            </p>
+          </div>
+          <div>
+            <p class="eyebrow">THE CARE</p>
+            {services.map((s) => (
+              <a href={`/services/${s.slug}/`}>{s.name}</a>
+            ))}
+          </div>
+          <div>
+            <p class="eyebrow">EXPLORE</p>
+            <a href="/pricing/">Packages & pricing</a>
+            <a href="/memberships/">Memberships</a>
+            <a href="/service-areas/">Service areas</a>
+            <a href="/about/">About SpaCar</a>
+            <a href="/faq/">Your questions</a>
+          </div>
+          <div>
+            <p class="eyebrow">FOLLOW THE SHINE</p>
+            <a
+              href={business.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+            <a
+              href={business.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
+            <a href="/reviews/">Customer experiences</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} Spa Car Detailing LLC</p>
+          <p>Made for the details.</p>
+          <a href="#main">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <nav class="mobile-contact" aria-label="Quick contact">
+      <a href={business.call}>Call</a>
+      <a href={business.sms}>Text us</a>
+      <a href="/book/">Book a detail</a>
+    </nav>
+    <script src="../scripts/site.ts"></script>
+    <script is:inline type="module">
+      import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js';
+      Typebot.initBubble({
+        typebot: 'bot-spacar-detailing-qipw7fu',
+        apiHost: 'https://bot-api.glumpstudio.com',
+        theme: {
+          button: { backgroundColor: '#ff299b' },
+          chatWindow: { backgroundColor: '#0a0a0a' },
+        },
+        inlineStyle: { '--container-bottom': 'var(--spacar-chat-bottom, 20px)' },
+      });
+    </script>
+  </body>
+</html>

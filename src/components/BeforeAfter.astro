@@ -1,0 +1,61 @@
+---
+const { category, name } = Astro.props;
+const scenes: Record<string, { key: string; title: string; detail: string }> = {
+  Detailing: { key: 'detailing', title: 'From road film to a fresh finish.', detail: 'Explore an illustrative exterior wash and wheel-cleaning comparison.' },
+  Ceramic: { key: 'ceramic', title: 'See the water behave differently.', detail: 'An illustrative view of water sheeting versus hydrophobic beading. Ceramic coating is not full paint correction.' },
+  Polish: { key: 'polish', title: 'Bring clarity back to the reflection.', detail: 'An illustrative reduction in light wash swirls and paint haze. Results depend on paint condition.' },
+  Interior: { key: 'interior', title: 'A cabin that feels cared for.', detail: 'Explore an illustrative cabin vacuuming and surface-cleaning comparison. Interior care is included in our detailing packages.' },
+};
+const scene = scenes[category] || scenes.Detailing;
+---
+<section class="section-space comparison-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">BEFORE / AFTER · {name.toUpperCase()}</p><h2>{scene.title}</h2></div>
+      <p>{scene.detail}</p>
+    </div>
+    <figure class="comparison" data-comparison style="--reveal:50%">
+      <div class="comparison-frame">
+        <img class="comparison-image comparison-before" src={`/images/comparisons/${scene.key}.webp`} alt={`AI-generated before and after illustration of ${name.toLowerCase()}`} width="1536" height="1024" loading="lazy" />
+        <div class="comparison-after" aria-hidden="true"><img class="comparison-image" src={`/images/comparisons/${scene.key}.webp`} alt="" width="1536" height="1024" loading="lazy" /></div>
+        <span class="comparison-label comparison-label-before">Before</span><span class="comparison-label comparison-label-after">After</span>
+        <span class="comparison-divider" aria-hidden="true"><span>↔</span></span>
+        <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label={`Reveal the after illustration for ${name.toLowerCase()}`} aria-valuetext="50% after revealed" />
+      </div>
+      <figcaption><span>Scroll to reveal · Drag to compare</span><span>AI-generated illustration. Not an actual SpaCar customer result.</span></figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll<HTMLElement>('[data-comparison]').forEach((figure) => {
+    const input = figure.querySelector<HTMLInputElement>('input')!;
+    let manual = false;
+    const update = (value: number) => {
+      figure.style.setProperty('--reveal', `${value}%`);
+      input.value = String(Math.round(value));
+      input.setAttribute('aria-valuetext', `${Math.round(value)}% after revealed`);
+    };
+    input.addEventListener('input', () => { manual = true; update(Number(input.value)); });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ScrollTrigger.create({ trigger: figure, start: 'top 85%', end: 'bottom 30%', onUpdate: (self) => { if (!manual) update(10 + self.progress * 80); } });
+    }
+  });
+</script>
+<style>
+  .comparison { margin:0 auto; max-width:680px; }
+  .comparison-frame { position:relative; overflow:hidden; aspect-ratio:3/4; border:1px solid #ffffff25; border-radius:22px; background:#111; }
+  .comparison-image { position:absolute; inset:0; width:200%; max-width:none; height:100%; object-fit:fill; }
+  .comparison-after { position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--reveal)) 0 0); }
+  .comparison-after .comparison-image { left:-100%; }
+  .comparison-label { position:absolute; top:22px; padding:8px 14px; background:#111c; border:1px solid #ffffff40; border-radius:999px; font-size:13px; color:white; }
+  .comparison-label-before { right:22px; }.comparison-label-after { left:22px; color:#36c3ff; }
+  .comparison-divider { position:absolute; top:0; bottom:0; left:var(--reveal); width:2px; background:#36c3ff; transform:translateX(-50%); pointer-events:none; }
+  .comparison-divider span { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#111; border:2px solid #36c3ff; color:white; font-size:24px; }
+  .comparison-range { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
+  .comparison-frame:focus-within { outline:2px solid #ff299b; outline-offset:5px; }
+  figcaption { display:flex; justify-content:space-between; gap:16px; margin-top:16px; font-size:12px; color:#a9a9a9; }
+  @media(max-width:767px) { .comparison-frame { border-radius:14px; } .comparison-label { top:12px; font-size:11px; padding:5px 10px; } .comparison-label-before{right:12px}.comparison-label-after{left:12px} figcaption{flex-direction:column;gap:5px} }
+</style>

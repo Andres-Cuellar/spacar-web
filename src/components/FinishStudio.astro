@@ -1,0 +1,152 @@
+---
+const stages = [
+  {
+    image: "/images/hero.webp",
+    imageLabel: "CONCEPTUAL BRAND IMAGE",
+    label: "The finish",
+    word: "PRECISION",
+    title: "Precision lives",
+    accent: "in the finish.",
+    copy: "Mobile detailing in Orlando & Clermont. A fresh cabin and a refined finish, right in your driveway.",
+    price: "Packages from $150",
+    meta: "AT YOUR HOME · ORLANDO & CLERMONT",
+    href: "/pricing/",
+    action: "Find your finish",
+  },
+  {
+    image: "/images/detailing.jpg",
+    imageLabel: "EDITORIAL DETAILING IMAGE",
+    label: "Wash",
+    word: "CLEAN",
+    title: "Every great finish",
+    accent: "starts with care.",
+    copy: "pH-neutral hand washing, cabin care and hydrophobic wax. Explore Silver, Gold and Platinum.",
+    price: "Silver from $150",
+    meta: "SEDANS · 1.5–2 HOURS",
+    href: "/services/mobile-full-detailing/",
+    action: "Explore full detailing",
+  },
+  {
+    image: "/images/porsche.jpg",
+    imageLabel: "EDITORIAL VEHICLE IMAGE",
+    label: "Refine",
+    word: "REFLECT",
+    title: "Let the light",
+    accent: "tell the story.",
+    copy: "Decontamination, clay bar and exterior polish. Refine your paint’s reflection with a clearly defined service.",
+    price: "Cars from $250",
+    meta: "TRUCKS FROM $300 · ABOUT 3 HOURS",
+    href: "/services/exterior-polish-rim-cleaning/",
+    action: "Explore exterior polish",
+  },
+  {
+    image: "/images/protection.webp",
+    imageLabel: "CONCEPTUAL PAINT DETAIL",
+    label: "Protect",
+    word: "PROTECT",
+    title: "Keep the gloss.",
+    accent: "Add protection.",
+    copy: "Exterior ceramic coating with single-step preparation. Applied at your home and completed the same day.",
+    price: "Cars from $700",
+    meta: "PICKUPS FROM $900 · 7–8 HOURS",
+    href: "/services/ceramic-coating/",
+    action: "Explore ceramic coating",
+  },
+];
+---
+
+<section
+  class="finish-studio"
+  id="finish-studio"
+  aria-label="The SpaCar Finish Studio"
+>
+  <div class="studio-sticky">
+    <div class="studio-grid" aria-hidden="true"></div>
+    <div class="studio-color-field" aria-hidden="true"></div>
+    <div class="studio-word" aria-hidden="true">
+      PRECISION
+    </div>
+    <div class="studio-scene studio-photography" aria-hidden="true">
+      {stages.map((stage, i) => (
+        <img
+          class="studio-photo"
+          data-studio-image={i}
+          src={stage.image}
+          alt=""
+          width="1536"
+          height="1024"
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : "auto"}
+        />
+      ))}
+    </div>
+    <div class="studio-topline container">
+      <span>SPACAR / FINISH STUDIO</span>
+      <a href="#packages">Skip to packages</a>
+    </div>
+    <div class="studio-panels container">
+      {stages.map((stage, i) => (
+        <div
+          class="studio-panel"
+          data-studio-panel={i}
+          aria-hidden={i !== 0}
+          inert={i !== 0}
+        >
+          <p class="eyebrow">PRECISION ENGINEERED SHINE</p>
+          {i === 0 ? (
+            <h1>
+              {stage.title}
+              <br />
+              <span>{stage.accent}</span>
+              <span class="sr-only">
+                {" "}
+                Mobile car detailing in Orlando &amp; Clermont.
+              </span>
+            </h1>
+          ) : (
+            <h2>
+              {stage.title}
+              <br />
+              <span>{stage.accent}</span>
+            </h2>
+          )}
+          <p class="studio-copy">{stage.copy}</p>
+          <a class="button" href={stage.href}>
+            {stage.action}
+          </a>
+          <div class="studio-readout">
+            <strong>{stage.price}</strong>
+            <span>{stage.meta}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="studio-object-label" aria-hidden="true">
+      <span class="studio-label-rule"></span>
+      <span data-studio-image-label>CONCEPTUAL BRAND IMAGE</span>
+    </div>
+    <div class="studio-bottom container">
+      <div
+        class="studio-controls"
+        role="group"
+        aria-label="Explore the finish stages"
+      >
+        {stages.map((s, i) => (
+          <button type="button" data-studio-step={i} aria-pressed={i === 0}>
+            <span>{s.label}</span>
+            <i aria-hidden="true"></i>
+          </button>
+        ))}
+      </div>
+      <div class="studio-scroll-hint">
+        <span class="studio-scroll-line" aria-hidden="true"></span>SCROLL TO
+        EXPLORE
+      </div>
+    </div>
+    <p class="studio-disclaimer">
+      Editorial and conceptual imagery. Not customer before-and-after results.
+    </p>
+    <span class="sr-only" role="status" id="studio-status"></span>
+  </div>
+</section>
+<script src="../scripts/finish-studio.ts"></script>

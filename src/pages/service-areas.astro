@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+import { cities } from "../data/site";
+---
+
+<Layout
+  title="Mobile Detailing Service Areas | SpaCar"
+  description="Explore SpaCar mobile detailing around Clermont and Orlando, including Windermere, Winter Garden and nearby communities. Confirm your address."
+>
+  <PageHero
+    title="Closer to home. Further from ordinary."
+    eyebrow="OUR SERVICE AREAS"
+    intro="Mobile car care around Clermont and Orlando. Choose your area to explore the services, then send your address to confirm your visit."
+  />
+  <section class="section-space">
+    <div class="container">
+      <div class="area-cards">
+        {cities.map((c) => (
+          <a class="area-card" href={`/areas/${c.slug}/`}>
+            <p class="eyebrow">FLORIDA · MOBILE DETAILING</p>
+            <h2>{c.name}</h2>
+            <p>{c.context}</p>
+            <span class="text-link">
+              Explore {c.name} <span>+</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p class="editorial-note">
+        We plan service within an approximately 25-mile operating area, subject
+        to route and address confirmation. City listings do not guarantee every
+        address is covered. Lake Nona and additional future areas are not
+        currently confirmed here.
+      </p>
+    </div>
+  </section>
+  <BookingCTA />
+</Layout>

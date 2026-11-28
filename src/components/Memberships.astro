@@ -1,0 +1,121 @@
+---
+const { full = false } = Astro.props;
+const plans = [
+  { name: "Essential", visits: 1, sedan: 135, large: 165, savings: 180 },
+  { name: "Plus", visits: 2, sedan: 250, large: 300, savings: 600 },
+  { name: "Elite", visits: 4, sedan: 480, large: 600, savings: 1440 },
+];
+---
+
+<section class="section-space membership-section" id="memberships">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">KEEP THE FIRST-LOOK FEELING</p>
+        <h2>
+          One great detail.
+          <br />
+          <span class="text-cyan">A lasting routine.</span>
+        </h2>
+      </div>
+      <p>
+        Monthly mobile care.
+        <br />
+        Choose your pace. Keep your shine.
+      </p>
+    </div>
+    <div class="membership-grid">
+      {plans.map((p) => (
+        <article
+          class:list={[
+            "membership-card",
+            { "membership-popular": p.name === "Plus" },
+          ]}
+        >
+          <div class="membership-title">
+            <h3>{p.name}</h3>
+            {p.name === "Plus" && <span>Most popular</span>}
+          </div>
+          <p class="membership-visits">
+            {p.visits} {p.visits === 1 ? "visit" : "visits"} per month
+          </p>
+          <div class="membership-prices">
+            <p>
+              <span>Sedan</span>
+              <strong>
+                ${p.sedan}
+                <small>/mo</small>
+              </strong>
+            </p>
+            <p>
+              <span>Pickup / SUV</span>
+              <strong>
+                ${p.large}
+                <small>/mo</small>
+              </strong>
+            </p>
+          </div>
+          <p class="membership-saving">
+            Save ${p.savings.toLocaleString("en-US")} a year on sedan visits*
+          </p>
+          {p.name === "Elite" && (
+            <p class="membership-benefit">
+              15% off Exterior Polish and Ceramic Coating · Priority scheduling
+            </p>
+          )}
+          <a
+            class:list={["button", { "button-outline": p.name !== "Plus" }]}
+            href={`/book/?membership=${p.name}`}
+          >
+            Ask about {p.name}
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="fine-print">
+      *Sedan savings compare 12 months at the stated visit allowance with Silver
+      at $150 per visit. Pickup/SUV savings are not shown. Prices were confirmed
+      in the supplied November 25, 2026 proposal; visit scope and final terms
+      are confirmed with the team before enrollment.
+    </p>
+    {full ? (
+      <div class="membership-terms">
+        <div>
+          <h3>Membership terms</h3>
+          <ul class="inclusions">
+            <li>Automatic monthly billing; 3-month minimum.</li>
+            <li>Cancellation with 30 days’ notice.</li>
+            <li>
+              Up to one unused visit may carry into the next month. Confirm
+              expiry and rollover details before enrollment.
+            </li>
+            <li>10% off a second vehicle in the same household.</li>
+            <li>
+              Service within a 25-mile radius, subject to address confirmation.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>A little more care, from day one.</h3>
+          <p>
+            Ask about the Plus first-month offer at $199 when you enroll on the
+            day of your service. Confirm vehicle eligibility and offer terms
+            with the team.
+          </p>
+          <p>
+            After a Platinum detail or ceramic coating, ask about Plus or Elite
+            for ongoing maintenance.
+          </p>
+          <p class="fine-print">
+            Memberships are presented from the supplied proposal. Online
+            enrollment and automatic billing are not activated.
+          </p>
+        </div>
+      </div>
+    ) : (
+      <a class="text-link" href="/memberships/">
+        Explore memberships & terms <span>+</span>
+      </a>
+    )}
+  </div>
+</section>

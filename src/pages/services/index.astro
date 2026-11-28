@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Catalog from '../../components/Catalog.astro';
+import { services } from '../../data/site';
+---
+<Layout title="Mobile Detailing Services Orlando & Clermont | SpaCar" description="Explore full detailing, ceramic coating, exterior polish and interior care at your home. Compare SpaCar packages and starting prices.">
+  <PageHero title="Choose the care your car needs." eyebrow="MOBILE DETAILING SERVICES" intro="Full detailing, ceramic protection, exterior polish and interior care. Explore a service or compare packages below." compact action={false} />
+  <nav class="container service-navigation" aria-label="Detailing services">
+    {services.map((service) => <a href={`/services/${service.slug}/`}>{service.name}<span aria-hidden="true"> ↗</span></a>)}
+  </nav>
+  <section class="service-packages"><div class="container"><div class="section-heading"><h2>Packages & starting prices</h2></div><Catalog /></div></section>
+</Layout>

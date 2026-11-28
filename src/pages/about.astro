@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+---
+
+<Layout
+  title="About SpaCar Detailing | Orlando & Clermont Mobile"
+  description="Meet Spa Car Detailing LLC, providing mobile detailing in Clermont and Orlando. Explore our care approach and at-home services."
+>
+  <PageHero
+    title="Precision Engineered Shine."
+    eyebrow="THIS IS SPACAR"
+    intro="Thoughtful car care, brought to your driveway. Spa Car Detailing LLC serves drivers in Orlando, Clermont and surrounding communities."
+  />
+  <section class="section-space">
+    <div class="container standard-layout">
+      <div class="standard-image" data-reveal>
+        <img
+          src="/images/detailing.jpg"
+          width="1100"
+          height="750"
+          alt="Editorial image of careful hand washing"
+        />
+        <span class="image-label">CARE IS IN THE DETAILS.</span>
+      </div>
+      <div class="content-block" data-reveal>
+        <p class="eyebrow">A MORE CONSIDERED EXPERIENCE</p>
+        <h2>
+          The little things
+          <br />
+          <span class="text-cyan">make the finish.</span>
+        </h2>
+        <p>
+          A clean window. A carefully vacuumed cabin. Paint that catches the
+          light. Our packages define the work clearly, so you can choose the
+          level of care your vehicle needs.
+        </p>
+        <p>
+          From pH-neutral hand washing and hydrophobic wax to Platinum cabin
+          decontamination and exterior ceramic protection, our offer centers on
+          documented care and at-home convenience.
+        </p>
+        <a class="text-link" href="/services/mobile-full-detailing/">
+          Explore our approach <span>+</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <BookingCTA />
+</Layout>

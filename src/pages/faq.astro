@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import FAQ from "../components/FAQ.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+---
+
+<Layout
+  title="Mobile Detailing FAQ Orlando & Clermont | SpaCar"
+  description="Answers about SpaCar prices, eligible vehicles, detailing duration, service areas and same-day ceramic coating at home."
+>
+  <PageHero
+    title="Good questions. Clear answers."
+    eyebrow="BEFORE YOUR DETAIL"
+    intro="A little clarity before a lot of shine. Explore packages, timing, ceramic coating and how to plan your visit."
+  />
+  <section class="section-space">
+    <div class="container max-w-4xl">
+      <FAQ limit={8} />
+    </div>
+  </section>
+  <BookingCTA />
+</Layout>

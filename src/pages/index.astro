@@ -1,0 +1,249 @@
+---
+import BrandMarquee from "../components/BrandMarquee.astro";
+import CardComparison from "../components/CardComparison.astro";
+import FinishStudio from "../components/FinishStudio.astro";
+import Layout from "../layouts/Layout.astro";
+import Memberships from "../components/Memberships.astro";
+import Catalog from "../components/Catalog.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+import FAQ from "../components/FAQ.astro";
+import { services, cities } from "../data/site";
+---
+
+<Layout>
+  <FinishStudio />
+  <div
+    class="care-ribbon"
+    aria-label="Mobile detailing, paint polish, ceramic protection and interior care"
+  >
+    <div class="ribbon-track" aria-hidden="true">
+      {[0, 1].map(() => (
+        <span>
+          MOBILE DETAILING <b>✦</b> PAINT POLISH <b>✦</b> CERAMIC PROTECTION{" "}
+          <b>✦</b> INTERIOR CARE <b>✦</b>{" "}
+        </span>
+      ))}
+    </div>
+  </div>
+  <BrandMarquee />
+  <section id="services" class="section-space services-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">THE ART OF CAR CARE</p>
+          <h2>
+            More than clean.
+            <br />
+            <span class="text-muted">Considered in every detail.</span>
+          </h2>
+        </div>
+        <a class="text-link" href="/pricing/">
+          All packages & pricing <span>+</span>
+        </a>
+      </div>
+      <div class="service-grid">
+        {services.map((service, i) => (
+          <article class:list={["service-card", "service-card-comparison", `service-card-${i}`]}>
+            <CardComparison category={service.category} name={service.name} />
+            <div class="service-card-top">
+              <span>{service.label}</span>
+              <span class="service-symbol" aria-hidden="true">
+                {["✦", "◈", "◎", "⌘"][i]}
+              </span>
+            </div>
+            <div class="service-card-bottom">
+              <div>
+                <h3><a href={`/services/${service.slug}/`}>{service.name}</a></h3>
+                <p>
+                  {i === 3 ? "Included in packages from" : "Starting from"}{" "}
+                  <strong>{service.price}</strong>
+                </p>
+              </div>
+              <a class="circle-plus" href={`/services/${service.slug}/`} aria-label={`Explore ${service.name}`}>
+                <svg class="circle-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="photo-note">
+        AI-generated service illustrations, not actual SpaCar customer results.
+      </p>
+    </div>
+  </section>
+  <section class="standard-section section-space">
+    <div class="container standard-layout">
+      <div class="standard-image" data-reveal>
+        <img
+          src="/images/detailing.jpg"
+          alt="Careful hand washing of a vehicle exterior"
+          width="1100"
+          height="750"
+          loading="lazy"
+        />
+        <div class="image-label">IT’S ALL IN THE DETAILS.</div>
+      </div>
+      <div class="standard-copy" data-reveal>
+        <p class="eyebrow">THE SPACAR STANDARD</p>
+        <h2>
+          Your car deserves
+          <br />
+          more than
+          <br />
+          <span class="text-cyan">the ordinary.</span>
+        </h2>
+        <p>
+          A fresh cabin. A finish that catches the light. The feeling of falling
+          in love with your car again.
+        </p>
+        <p>
+          We bring thoughtful interior and exterior care to your home in Orlando
+          and Clermont. You choose the package. We focus on every detail.
+        </p>
+        <div class="standard-features">
+          <div>
+            <span>✦</span>
+            <h3>Care that comes to you</h3>
+            <p>Mobile service at your driveway.</p>
+          </div>
+          <div>
+            <span>◈</span>
+            <h3>Know what’s included</h3>
+            <p>Clear starting prices. Defined packages.</p>
+          </div>
+        </div>
+        <a class="text-link" href="/about/">
+          Meet SpaCar <span>+</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="ceramic-feature section-space">
+    <div class="container ceramic-layout">
+      <div class="ceramic-copy" data-reveal>
+        <p class="eyebrow">A FINISH WORTH PROTECTING</p>
+        <h2>
+          Deep gloss.
+          <br />
+          <span class="text-cyan">Longer love.</span>
+        </h2>
+        <p>
+          Exterior ceramic protection with single-step polish and careful
+          preparation. Applied at your home. Completed the same day.
+        </p>
+        <div class="ceramic-facts">
+          <div>
+            <strong>
+              2–3 <small>years</small>
+            </strong>
+            <span>Exterior protection*</span>
+          </div>
+          <div>
+            <strong>
+              7–8 <small>hours</small>
+            </strong>
+            <span>At-home application</span>
+          </div>
+        </div>
+        <a class="button" href="/services/ceramic-coating/">
+          Discover ceramic coating
+        </a>
+        <p class="fine-print">
+          Cars starting from $700 · Pickups starting from $900
+          <br />
+          *Longevity depends on conditions and care. Not full paint correction.
+          Appointment availability confirmed separately.
+        </p>
+      </div>
+      <div class="ceramic-art" aria-hidden="true">
+        <div class="ceramic-ring"></div>
+        <img
+          src="/images/porsche.jpg"
+          width="1400"
+          height="933"
+          alt=""
+          loading="lazy"
+        />
+        <span class="ceramic-art-label">PROTECTION YOU CAN SEE.</span>
+      </div>
+    </div>
+  </section>
+  <section id="packages" class="section-space package-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">FIND YOUR FINISH</p>
+          <h2>
+            Good care.
+            <br />
+            <span class="text-muted">Clearly priced.</span>
+          </h2>
+        </div>
+        <p>
+          From a maintenance refresh to a complete reset.
+          <br />
+          Choose the care that fits your vehicle.
+        </p>
+      </div>
+      <Catalog category="Detailing" limit={3} />
+      <div class="section-bottom">
+        <p>
+          Drive something bigger? Gold and Platinum options are available for
+          eligible SUVs and pickups.
+        </p>
+        <a class="text-link" href="/pricing/">
+          Compare all 8 packages <span>+</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section-space areas-section">
+    <div class="container areas-layout">
+      <div data-reveal>
+        <p class="eyebrow">LOCAL CARE. AT YOUR HOME.</p>
+        <h2>
+          Closer to home.
+          <br />
+          <span class="text-cyan">Further from ordinary.</span>
+        </h2>
+        <p>
+          Serving Clermont, Orlando and surrounding communities. Share your
+          address and we’ll confirm your coverage and appointment.
+        </p>
+        <a class="text-link" href="/service-areas/">
+          Explore our service areas <span>+</span>
+        </a>
+      </div>
+      <div class="city-list" data-reveal>
+        {cities.map((c) => (
+          <a href={`/areas/${c.slug}/`}>
+            {c.name}
+            <span>
+              FL <b>+</b>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-space">
+    <div class="container faq-layout">
+      <div data-reveal>
+        <p class="eyebrow">BEFORE THE FIRST SHINE</p>
+        <h2>
+          A few things
+          <br />
+          <span class="text-muted">you might wonder.</span>
+        </h2>
+        <a class="text-link" href="/faq/">
+          All your questions <span>+</span>
+        </a>
+      </div>
+      <div data-reveal>
+        <FAQ />
+      </div>
+    </div>
+  </section>
+  <Memberships />
+  <BookingCTA />
+</Layout>

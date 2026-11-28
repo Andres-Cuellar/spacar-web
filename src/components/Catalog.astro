@@ -1,0 +1,207 @@
+---
+import CardComparison from "./CardComparison.astro";
+import { packages } from "../data/site";
+import { packagePages } from "../data/package-pages";
+import { packageContent } from "../data/package-content";
+const { packageName, category, filters = false, limit = undefined } = Astro.props;
+const matching = packageName ? packages.filter(p => p.name === packageName) : category
+  ? packages.filter((p) => p.category === category)
+  : packages;
+const items = limit ? matching.slice(0, limit) : matching;
+---
+
+{filters && (
+  <>
+    <div class="package-filters" role="group" aria-label="Filter packages">
+      {["All", "Detailing", "Polish", "Ceramic"].map((f) => (
+        <button type="button" data-filter={f} aria-pressed={f === "All"}>
+          {f === "All" ? "All packages" : f}
+        </button>
+      ))}
+    </div>
+    <p id="filter-count" class="sr-only" aria-live="polite">
+      {items.length} packages shown
+    </p>
+  </>
+)}
+<div class="all-packages compact-catalog">
+  {items.map((p) => (
+    <article class="catalog-card" data-category={p.category}>
+      <CardComparison category={p.category} name={p.name} />
+      <div class="compact-card-heading">
+        <div>
+          <h2><a href={`/service/${packagePages.find(page => page.name === p.name)?.slug}/`}>{p.name}</a></h2>
+          <p class="compact-vehicle">{p.vehicle}</p>
+        </div>
+        <p class="compact-price">
+          <small>Starting from</small>
+          <strong>${p.price}</strong>
+        </p>
+      </div>
+      <p class="compact-duration">
+        {p.duration}
+        {p.category === "Ceramic" && <span> · At your home · Same day</span>}
+      </p>
+      <div class="compact-card-actions">
+        <button
+          class="button button-outline"
+          type="button"
+          data-package-dialog={`package-${packages.indexOf(p)}`}
+          aria-haspopup="dialog"
+          aria-controls={`package-${packages.indexOf(p)}`}
+          aria-label={`What’s included: ${p.name}`}
+        >
+          What’s included
+        </button>
+        <a class="button" href={`/book/?package=${encodeURIComponent(p.name)}`}>
+          Book now
+        </a>
+      </div>
+    </article>
+  ))}
+</div>
+{items.map((p) => {
+  const id = `package-${packages.indexOf(p)}`;
+  const content = packageContent[p.name];
+  return (
+    <dialog class="package-dialog" id={id} aria-labelledby={`${id}-title`}>
+      <div class="package-dialog-body">
+        <form method="dialog" class="dialog-close-form">
+          <button
+            type="submit"
+            class="dialog-close"
+            aria-label="Close package details"
+            autofocus
+          >
+            <svg class="circle-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+          </button>
+        </form>
+        <p class="eyebrow">
+          {p.vehicle} · {p.duration}
+        </p>
+        <h2 id={`${id}-title`}>{p.name}</h2>
+        <p class="dialog-price">
+          Starting from <strong>${p.price}</strong>
+          {p.category === "Polish" && <span> · Cars $250 / Trucks $300</span>}
+        </p>
+        {p.category === "Ceramic" && (
+          <p class="text-cyan">At your home · Same day</p>
+        )}
+        <h3>Package description</h3>
+        <p class="dialog-description">{content.description}</p>
+        <h3>What’s included</h3>
+        <ul class="inclusions">
+          {content.includes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        {p.category === "Ceramic" && (
+          <p class="fine-print">
+            Coating longevity depends on conditions and care. Same-day refers to
+            completion of the service, not guaranteed appointment availability.
+            Not full paint correction.
+          </p>
+        )}
+        <a class="button" href={`/book/?package=${encodeURIComponent(p.name)}`}>
+          Book now
+        </a>
+      </div>
+    </dialog>
+  );
+})}
+<script>
+  import { gsap } from "gsap";
+  const reducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-package-dialog]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(
+          button.dataset.packageDialog || "",
+        ) as HTMLDialogElement | null;
+        if (!dialog || dialog.open) return;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        document.documentElement.classList.add("has-package-dialog");
+        if (!reducedMotion()) {
+          gsap.fromTo(
+            dialog,
+            { y: 28, scale: 0.96, opacity: 0.5 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.45,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+          );
+          gsap.fromTo(
+            dialog.querySelectorAll(
+              ".eyebrow, h2, .dialog-price, h3, .dialog-description, .inclusions li",
+            ),
+            { y: 14, opacity: 0.5 },
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.025,
+              duration: 0.4,
+              delay: 0.08,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            },
+          );
+        }
+      });
+    });
+  document
+    .querySelectorAll<HTMLDialogElement>(".package-dialog")
+    .forEach((dialog) => {
+      dialog.dataset.gsapDialog = "true";
+      const finishClose = () => {
+        delete dialog.dataset.closing;
+        dialog.close();
+        gsap.set(dialog, { clearProps: "transform,opacity" });
+      };
+      const close = () => {
+        if (dialog.dataset.closing) return;
+        if (reducedMotion()) {
+          finishClose();
+          return;
+        }
+        dialog.dataset.closing = "true";
+        gsap.to(dialog, {
+          y: 18,
+          scale: 0.98,
+          opacity: 0,
+          duration: 0.18,
+          overwrite: true,
+          ease: "power2.in",
+          onComplete: finishClose,
+        });
+      };
+      dialog.querySelector("form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        close();
+      });
+      dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        close();
+      });
+      dialog.addEventListener("close", () =>
+        document.documentElement.classList.remove("has-package-dialog"),
+      );
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom
+        )
+          close();
+      });
+    });
+</script>

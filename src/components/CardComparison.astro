@@ -1,0 +1,103 @@
+---
+const { category = 'Detailing', name = 'detailing' } = Astro.props;
+const packageImages: Record<string, string> = {
+  'Silver Package': 'silver-sedan',
+  'Gold Package': 'gold-pickup',
+  'Exterior Polish + Rim Cleaning': 'polish-car-truck',
+  'Platinum Full Detailing (Cars)': 'platinum-car',
+  'Platinum Full Detailing (SUVs & Pickups)': 'platinum-suv-pickup',
+  'Platinum Full Detailing (3-Row SUVs)': 'platinum-three-row',
+  'Exterior Ceramic Coating (Cars)': 'ceramic-car',
+  'Exterior Ceramic Coating (Pickups)': 'ceramic-pickup',
+};
+const dialogId = `comparison-${crypto.randomUUID()}`;
+const key = packageImages[name] || ({ Detailing: 'detailing', Ceramic: 'ceramic', Polish: 'polish', Interior: 'interior' } as Record<string, string>)[category] || 'detailing';
+---
+<div class="card-comparison" data-card-comparison style={`--split:50%;--comparison-image:url('/images/comparisons/${key}.webp')`}>
+  <div class="card-comparison-before" role="img" aria-label={`AI-generated before illustration of ${name}`}></div>
+  <div class="card-comparison-after" aria-hidden="true"></div>
+  <span class="card-comparison-label left">After</span><span class="card-comparison-label right">Before</span>
+  <span class="card-comparison-line" aria-hidden="true"><span>↔</span></span>
+  <input type="range" min="0" max="100" value="50" aria-label={`Compare before and after: ${name}`} />
+  <small>AI illustration · Drag to compare</small>
+  <button class="comparison-expand" type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-label={`Expand image: ${name}`}>Expand <span aria-hidden="true">⤢</span></button>
+  <dialog class="comparison-dialog" id={dialogId} aria-labelledby={`${dialogId}-title`}>
+    <div class="comparison-dialog-heading"><h2 id={`${dialogId}-title`}>{name}</h2><button class="comparison-dismiss" type="button" aria-label="Close expanded image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></button></div>
+    <div class="comparison-full" style={`--split:50%;aspect-ratio:${packageImages[name] ? '3/2' : '3/4'}`}>
+      <div class="card-comparison-before" role="img" aria-label={`AI-generated before illustration of ${name}`}></div>
+      <div class="card-comparison-after" aria-hidden="true"></div>
+      <span class="card-comparison-label left">After</span><span class="card-comparison-label right">Before</span>
+      <span class="card-comparison-line" aria-hidden="true"><span>↔</span></span>
+      <input type="range" min="0" max="100" value="50" aria-label={`Compare expanded image: ${name}`} aria-valuetext="50% after revealed" />
+    </div>
+    <p class="comparison-dialog-note">Drag to compare · AI-generated illustration, not an actual customer result.</p>
+  </dialog>
+</div>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll<HTMLElement>('[data-card-comparison]').forEach((card) => {
+    const input = card.querySelector<HTMLInputElement>('input')!;
+    const expand = card.querySelector<HTMLButtonElement>('.comparison-expand')!;
+    const dialog = card.querySelector<HTMLDialogElement>('dialog')!;
+    const full = dialog.querySelector<HTMLElement>('.comparison-full')!;
+    const fullInput = full.querySelector<HTMLInputElement>('input')!;
+    let previousOverflow = '';
+    expand.addEventListener('click', () => {
+      previousOverflow = document.body.style.overflow;
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    });
+    dialog.querySelector('.comparison-dismiss')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = previousOverflow;
+      expand.focus({ preventScroll: true });
+    });
+    fullInput.addEventListener('input', () => {
+      full.style.setProperty('--split', `${fullInput.value}%`);
+      fullInput.setAttribute('aria-valuetext', `${fullInput.value}% after revealed`);
+    });
+    let manual = false;
+    const update = (value: number) => {
+      card.style.setProperty('--split', `${value}%`);
+      input.value = String(Math.round(value));
+      input.setAttribute('aria-valuetext', `${Math.round(value)}% after revealed`);
+    };
+    input.addEventListener('input', () => { manual = true; update(Number(input.value)); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ScrollTrigger.create({trigger: card, start:'top bottom', end:'bottom 25%', onUpdate: self => {if (!manual) update(20 + self.progress * 60);}});
+    }
+  });
+</script>
+<style>
+.card-comparison { position:relative; isolation:isolate; width:100%; height:240px; overflow:hidden; border-radius:14px; background:#111; }
+.card-comparison-before,.card-comparison-after {position:absolute;inset:0;background-image:var(--comparison-image);background-size:200% auto;background-repeat:no-repeat;background-position:left center;}
+.card-comparison-after {background-position:right center;clip-path:inset(0 calc(100% - var(--split)) 0 0);}
+.card-comparison-label {position:absolute;top:12px;padding:4px 9px;border-radius:999px;background:#111d;color:white;font-size:11px;pointer-events:none;}
+.left{left:12px;color:#36c3ff}.right{right:12px}
+.card-comparison-line{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#36c3ff;pointer-events:none;}
+.card-comparison-line span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #36c3ff;background:#111;color:white;font-size:20px;}
+input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;}
+small{position:absolute;bottom:7px;left:12px;font-size:9px;color:white;background:#111b;padding:2px 6px;pointer-events:none;}
+.card-comparison:focus-within{outline:2px solid #ff299b;outline-offset:3px;}
+@media(max-width:767px){.card-comparison{height:105px;border-radius:10px}.card-comparison-label{top:6px;font-size:10px}.card-comparison-line span{width:28px;height:28px;font-size:17px}small{font-size:8px;bottom:4px}}
+
+.comparison-expand {display:none;position:absolute;right:7px;bottom:4px;z-index:2;min-height:32px;padding:4px 10px;border:1px solid #ffffff70;border-radius:999px;background:#111e;color:white;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;gap:5px;align-items:center;}
+.comparison-dialog {position:fixed;inset:0;margin:auto;width:min(94vw,850px);max-width:94vw;max-height:90dvh;padding:16px;border:1px solid #36c3ff65;border-radius:18px;background:#111;color:#fff;overflow-y:auto;}
+.comparison-dialog::backdrop {background:#000d;backdrop-filter:blur(8px);}
+.comparison-dialog-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;}
+.comparison-dialog-heading h2 {font-size:20px!important;line-height:1.3;margin:0!important;}
+.comparison-dismiss {display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #ffffff50;border-radius:50%;background:#1b1b1b;color:white;cursor:pointer;padding:0;}
+.comparison-full {position:relative;isolation:isolate;width:100%;overflow:hidden;border-radius:10px;}
+.comparison-full .card-comparison-before,.comparison-full .card-comparison-after {background-size:200% 100%;}
+.comparison-dialog-note {font-size:11px!important;color:#aaa;margin:12px 0 0!important;line-height:1.6;}
+.comparison-expand:focus-visible,.comparison-dismiss:focus-visible {outline:2px solid #ff299b;outline-offset:2px;}
+.comparison-full:focus-within {outline:2px solid #36c3ff;outline-offset:2px;}
+@media(max-width:767px){.comparison-expand{display:inline-flex}.comparison-dialog-heading h2{font-size:17px!important}}
+</style>

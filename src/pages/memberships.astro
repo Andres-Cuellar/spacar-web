@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Memberships from "../components/Memberships.astro";
+---
+
+<Layout
+  title="Mobile Detailing Memberships | SpaCar"
+  description="Compare Essential, Plus and Elite monthly mobile detailing plans. View sedan and pickup/SUV prices, visit allowances, savings and membership terms."
+>
+  <PageHero
+    title="Keep your shine on repeat."
+    eyebrow="SPACAR MEMBERSHIPS"
+    intro="Essential, Plus and Elite. Monthly care for sedans, pickups and SUVs, with clear visit allowances and pricing."
+    compact
+    action={false}
+  />
+  <Memberships full />
+</Layout>
