@@ -1,0 +1,5 @@
+# Platinum car comparison replacement
+
+Built-in image generation edit, using the previous AI illustration as reference. New asset: `public/images/comparisons/platinum-car-v2.webp`. Social image: `public/images/social/platinum-cars-v2.jpg`.
+
+Prompt: Edit this AI illustrative before/after diptych for a car detailing website. Keep the pearl-white executive four-door sedan and Florida driveway setting, but CLOSE ALL DOORS in BOTH panels. Produce one 3:1 ultrawide photographic diptych with two equal 3:2 panels, no gutter. Left BEFORE: moderate road film, dusty rims and lower-body dirt, no physical damage. Right AFTER: same car freshly hand washed, clean rims and natural gloss. Crucial: BOTH halves must be exact matching duplicates in car position, silhouette, door geometry, wheels and rims design, reflections geometry, perspective, camera height, background, illumination and framing. ONLY dirt and cleanliness change. Do not change rim design. Frame complete car with margin around bumper, roof and wheels. No labels, text, logos or people. Natural realistic photography; avoid warped geometry or open panels.

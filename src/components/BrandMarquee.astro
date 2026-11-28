@@ -8,7 +8,6 @@ const brands = [
 <section id="vehicle-brands" class="brand-marquee" aria-labelledby="brands-title">
   <div class="container brand-marquee-heading">
     <div><p class="eyebrow">CARE ACROSS MAKES & MODELS</p><h2 id="brands-title">From your daily drive to your pride and joy.</h2></div>
-    <button type="button" class="brand-motion-toggle" aria-pressed="false">Pause motion</button>
   </div>
   <div class="brand-marquee-window">
     <div class="brand-marquee-track">
@@ -17,24 +16,12 @@ const brands = [
       </ul>)}
     </div>
   </div>
-  <p class="container brand-disclaimer">Independent mobile detailing. Brand names and logos identify vehicles we service; no manufacturer affiliation.</p>
 </section>
-<script>
-  document.querySelectorAll<HTMLElement>('.brand-marquee').forEach(section => {
-    const button = section.querySelector<HTMLButtonElement>('button')!;
-    button.addEventListener('click', () => {
-      const paused = section.classList.toggle('brands-paused');
-      button.setAttribute('aria-pressed', String(paused));
-      button.textContent = paused ? 'Resume motion' : 'Pause motion';
-    });
-  });
-</script>
+
 <style>
 .brand-marquee{padding:42px 0;border-bottom:1px solid #ffffff18;background:#131313;}
 .brand-marquee-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px;}
 h2{font-size:clamp(18px,2vw,26px);line-height:1.3;margin:8px 0 0;}
-.brand-motion-toggle{flex-shrink:0;padding:8px 12px;border:1px solid #ffffff35;border-radius:999px;color:#bbb;background:transparent;font-family:inherit;font-size:11px;cursor:pointer;}
-.brand-motion-toggle:focus-visible{outline:2px solid #36c3ff;outline-offset:3px;}
 .brand-marquee-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
 .brand-marquee-track{display:flex;width:max-content;animation:brands-travel 42s linear infinite;}
 .brand-marquee-group{display:flex;align-items:center;gap:54px;padding:0 27px;margin:0;list-style:none;flex-shrink:0;}
@@ -42,9 +29,8 @@ li{width:108px;display:flex;flex-direction:column;align-items:center;gap:12px;}
 img{width:100px;height:64px;object-fit:contain;filter:grayscale(1) brightness(1.8);opacity:.9;}
 img[src$="toyota.png"],img[src$="acura.png"],img[src$="infiniti.png"],img[src$="tesla.png"],img[src$="audi.png"],img[src$="mercedes-benz.png"],img[src$="maserati.png"]{filter:brightness(0) invert(1);}
 li span{font-size:10px;letter-spacing:.06em;color:#999;}
-.brand-disclaimer{font-size:10px;color:#777;line-height:1.7;margin-top:24px;}
-.brand-marquee:hover .brand-marquee-track,.brand-marquee:focus-within .brand-marquee-track,.brands-paused .brand-marquee-track{animation-play-state:paused;}
+.brand-marquee:hover .brand-marquee-track,.brand-marquee:focus-within .brand-marquee-track{animation-play-state:paused;}
 @keyframes brands-travel{to{transform:translateX(-50%);}}
-@media(max-width:767px){.brand-marquee{padding:28px 0}.brand-marquee-heading{align-items:flex-start}.brand-marquee-group{gap:28px;padding:0 14px}li{width:90px}img{width:80px;height:50px}.brand-motion-toggle{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}.brand-marquee-window{overflow-x:auto}.brand-marquee-group[aria-hidden="true"],.brand-motion-toggle{display:none}}
+@media(max-width:767px){.brand-marquee{padding:28px 0}.brand-marquee-heading{align-items:flex-start}.brand-marquee-group{gap:28px;padding:0 14px}li{width:90px}img{width:80px;height:50px}}
+@media(prefers-reduced-motion:reduce){.brand-marquee-track{animation:none}.brand-marquee-window{overflow-x:auto}.brand-marquee-group[aria-hidden="true"]{display:none}}
 </style>

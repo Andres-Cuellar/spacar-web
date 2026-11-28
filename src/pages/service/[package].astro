@@ -12,7 +12,7 @@ const { page, offer } = Astro.props;
 const content = packageContent[offer.name];
 const description = `${offer.name} in Orlando & Clermont. ${offer.vehicle}. Starting from $${offer.price}. ${offer.duration}. Explore inclusions and book mobile care at home.`;
 ---
-<Layout title={`${offer.name} | SpaCar Detailing Orlando & Clermont`} description={description} image={`/images/social/${page.slug}.jpg`} imageAlt={`${offer.name} — illustrative vehicle image from SpaCar Detailing`}>
+<Layout title={`${offer.name} | SpaCar Detailing Orlando & Clermont`} description={description} image={`/images/social/${page.socialImage || page.slug}.jpg`} imageAlt={`${offer.name} — illustrative vehicle image from SpaCar Detailing`}>
   <PageHero title={offer.name} eyebrow="MOBILE DETAILING · ORLANDO & CLERMONT" intro={`${offer.vehicle} · ${offer.duration} · At your home.`} compact action={false} />
   <section class="service-packages"><div class="container">
     <Catalog packageName={offer.name} />
