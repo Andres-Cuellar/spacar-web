@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<Layout
+  title="Message Received | SpaCar Detailing"
+  description="Thank you for contacting SpaCar Detailing. Our team will be in touch soon about your vehicle and detailing needs."
+  noindex
+  escapeIframe
+>
+  <PageHero
+    eyebrow="MESSAGE RECEIVED"
+    title="Thank you. We’ll be in touch soon."
+    intro="Thanks for contacting the SpaCar team. We’ll get back to you soon about your vehicle and the care you need. This message does not reserve an appointment."
+    compact
+    action={false}
+  />
+  <section class="container section-space">
+    <a class="button" href="/">Back to home</a>
+  </section>
+</Layout>

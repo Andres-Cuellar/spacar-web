@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-12-05-website-tracking",
+  "scope": "Website confirmation pages and Google Ads click conversions",
+  "status": "partial",
+  "tag_id": "AW-18475050637",
+  "authority": "User requested implementation, publication and one Silver test booking",
+  "account_mutations": [],
+  "verification": {
+    "build": "passed in isolated copy excluding certificates and keys",
+    "automated_checks": "passed: head order, noindex, mock frame escape, exact click destinations, unrelated clicks ignored, sitemap exclusions",
+    "tag_assistant": "Detected AW-18475050637 on both directly opened top-level local confirmation pages; account-level container access unavailable",
+    "production": "Not published; Cloudflare requires login",
+    "mobile_booking": "Not performed; available GHL agency has no matching SpaCar subaccount"
+  },
+  "data": {
+    "classification": "Public website configuration only",
+    "customer_data_collected": false,
+    "credentials_recorded": false,
+    "retention": "Repository development record until owner removes it"
+  },
+  "rollback": "Revert only this run's changes to Layout.astro, confirmation pages and sitemap configuration"
+}

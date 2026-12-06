@@ -14,6 +14,7 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  escapeIframe?: boolean;
   image?: string;
   imageAlt?: string;
 }
@@ -21,6 +22,7 @@ const {
   title = "Mobile Car Detailing Orlando & Clermont | SpaCar",
   description = "Mobile detailing at your home in Orlando and Clermont. Packages starting from $150 and same-day ceramic coating. Request your SpaCar appointment.",
   noindex = false,
+  escapeIframe = false,
   image = "/images/social/default.jpg",
   imageAlt = "SpaCar Detailing — Mobile detailing in Orlando and Clermont",
 } = Astro.props;
@@ -38,12 +40,31 @@ const navigation = [
 <!doctype html>
 <html lang="en">
   <head>
+    {escapeIframe && <script is:inline>
+      if (window.top !== window.self) {
+        window.top.location.href = window.location.href;
+      }
+    </script>}
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18475050637"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18475050637');
+    </script>
+    <script is:inline>
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var anchor = target instanceof Element ? target.closest('a[href]') : null;
+        if (!anchor) return;
+        var href = anchor.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'conversion', { send_to: 'AW-18475050637/efiyCPPhlMYdEI3Ny-lE' });
+        }
+        if (href.indexOf('sms:') === 0) {
+          gtag('event', 'conversion', { send_to: 'AW-18475050637/dFmnCPbhlMYdEI3Ny-lE' });
+        }
+      });
     </script>
     <script is:inline>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?

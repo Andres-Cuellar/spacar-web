@@ -6,7 +6,9 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://spacardetailingllc.com",
   trailingSlash: "always",
-  integrations: [sitemap()],
+  integrations: [sitemap({
+    filter: (page) => !["/reserva-confirmada/", "/contacto-confirmado/"].includes(new URL(page).pathname),
+  })],
   vite: {
     plugins: [tailwindcss()],
   },
