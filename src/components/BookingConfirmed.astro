@@ -1,0 +1,462 @@
+---
+import PageHero from "./PageHero.astro";
+import { business } from "../data/site";
+---
+
+  <PageHero
+    title="Your shine is on the schedule."
+    eyebrow="BOOKING CONFIRMED"
+    intro="Thank you for choosing SpaCar. Your mobile detailing appointment is confirmed, and we’re looking forward to bringing the shine to your driveway."
+    compact
+    action={false}
+  />
+
+  <section class="confirmation-section">
+    <div class="container confirmation-layout">
+      <article class="confirmation-card" data-reveal>
+        <div class="confirmation-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <p class="eyebrow">APPOINTMENT CONFIRMED</p>
+        <h2>You’re all set.</h2>
+        <p class="confirmation-copy">
+          Your appointment details have been sent to the email and phone number
+          you used during booking. Keep that confirmation handy — it includes
+          your date, time, package and any payment information.
+        </p>
+
+        <dl class="confirmation-details" data-booking-summary hidden>
+          <div>
+            <dt>Package</dt>
+            <dd data-summary-package>—</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd data-summary-date>—</dd>
+          </div>
+          <div>
+            <dt>Time</dt>
+            <dd data-summary-time>—</dd>
+          </div>
+        </dl>
+
+        <p class="confirmation-note">
+          Can’t find your confirmation? Check your spam or promotions folder,
+          then contact the team and we’ll resend it.
+        </p>
+
+        <div class="confirmation-actions">
+          <a class="button" href={business.sms}>Text the team</a>
+          <a class="button button-outline" href={business.call}>Call {business.phone}</a>
+        </div>
+      </article>
+
+      <aside class="confirmation-side">
+        <div class="side-card" data-reveal>
+          <p class="eyebrow">NEED TO MAKE A CHANGE?</p>
+          <h3>Plans shift. We get it.</h3>
+          <p>
+            Need to reschedule or have a question about your visit? Contact us
+            as soon as possible so we can adjust the calendar and keep your
+            spot in good hands.
+          </p>
+          <a class="text-link" href={business.call}>
+            Call {business.phone} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="side-card" data-reveal>
+          <p class="eyebrow">BEFORE YOUR VISIT</p>
+          <h3>Gates, water & access.</h3>
+          <p>
+            If your community has a gate code or specific parking instructions,
+            send them to the team before your appointment so we can arrive
+            ready to work.
+          </p>
+          <a class="text-link" href={business.sms}>
+            Send your details <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="next-steps-section section-space">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHAT HAPPENS NEXT</p>
+          <h2>
+            From confirmation
+            <br />
+            <span class="text-cyan">to first-look shine.</span>
+          </h2>
+        </div>
+        <p>
+          Three simple steps.
+          <br />
+          We handle the rest.
+        </p>
+      </div>
+      <div class="next-steps-grid">
+        <article class="next-step" data-reveal>
+          <span class="step-number" aria-hidden="true">01</span>
+          <h3>We confirm the details</h3>
+          <p>
+            Our team reviews your appointment, vehicle and service address. If
+            anything needs clarification, we’ll reach out before your visit.
+          </p>
+        </article>
+        <article class="next-step" data-reveal>
+          <span class="step-number" aria-hidden="true">02</span>
+          <h3>You prepare the space</h3>
+          <p>
+            Clear a level area in your driveway or parking spot and share any
+            gate or access instructions ahead of time.
+          </p>
+        </article>
+        <article class="next-step" data-reveal>
+          <span class="step-number" aria-hidden="true">03</span>
+          <h3>We bring the shine</h3>
+          <p>
+            We arrive with everything needed for your package, complete the
+            work on site and walk you through the finish before we go.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="prep-section section-space">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A LITTLE PREP, A BETTER DETAIL</p>
+          <h2>
+            Set the stage
+            <br />
+            <span class="text-cyan">for the finish.</span>
+          </h2>
+        </div>
+        <p>
+          A few small details help us
+          <br />
+          make the most of your visit.
+        </p>
+      </div>
+      <div class="prep-grid">
+        <article class="prep-card" data-reveal>
+          <p class="eyebrow">YOUR VEHICLE</p>
+          <h3>Before we arrive</h3>
+          <ul>
+            <li>Remove personal belongings, valuables and child seats if you’d like the interior fully cleaned.</li>
+            <li>Point out any areas of concern, stains or delicate surfaces when we arrive.</li>
+            <li>Let us know about aftermarket wraps, tint or trim that needs extra care.</li>
+          </ul>
+        </article>
+        <article class="prep-card" data-reveal>
+          <p class="eyebrow">YOUR SPACE</p>
+          <h3>Room to work</h3>
+          <ul>
+            <li>Provide a level parking area with room to open doors and move around the vehicle.</li>
+            <li>Share gate codes, parking rules or HOA instructions before your appointment.</li>
+            <li>Tell us about weather exposure or shade so we can plan the service accordingly.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-cta section-space">
+    <div class="container booking-panel" data-reveal>
+      <p class="eyebrow">QUESTIONS BEFORE YOUR VISIT?</p>
+      <h2>
+        We’re here
+        <br />
+        <span class="text-cyan">before the first shine.</span>
+      </h2>
+      <div class="booking-panel-bottom">
+        <p>
+          Call or text the team.
+          <br />
+          We’ll help with the details.
+        </p>
+        <a class="button" href={business.sms}>Text the team</a>
+        <a class="button button-outline" href={business.call}>Call {business.phone}</a>
+      </div>
+      <span class="panel-watermark" aria-hidden="true">
+        spacar
+      </span>
+    </div>
+  </section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const packageName = (
+    params.get("package") ||
+    params.get("service") ||
+    ""
+  ).trim();
+  const rawDate = (params.get("date") || params.get("appointment_date") || "").trim();
+  const rawTime = (params.get("time") || params.get("appointment_time") || "").trim();
+
+  function formatDate(value: string) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    const date = new Date(`${value}T12:00:00`);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+
+  function formatTime(value: string) {
+    const match = value.match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return value;
+    const hour = Number(match[1]);
+    const minutes = match[2];
+    if (hour > 23) return value;
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+    return `${displayHour}:${minutes} ${suffix}`;
+  }
+
+  const summary = document.querySelector<HTMLElement>("[data-booking-summary]");
+  const packageCell = document.querySelector<HTMLElement>("[data-summary-package]");
+  const dateCell = document.querySelector<HTMLElement>("[data-summary-date]");
+  const timeCell = document.querySelector<HTMLElement>("[data-summary-time]");
+
+  if (summary) {
+    const hasDetails = Boolean(packageName || rawDate || rawTime);
+    if (hasDetails) {
+      summary.hidden = false;
+      if (packageName) {
+        packageCell!.textContent = packageName.slice(0, 80);
+      } else {
+        packageCell!.closest("div")!.hidden = true;
+      }
+      if (rawDate) {
+        dateCell!.textContent = formatDate(rawDate).slice(0, 80);
+      } else {
+        dateCell!.closest("div")!.hidden = true;
+      }
+      if (rawTime) {
+        timeCell!.textContent = formatTime(rawTime).slice(0, 40);
+      } else {
+        timeCell!.closest("div")!.hidden = true;
+      }
+    }
+  }
+</script>
+
+<style>
+  .confirmation-section {
+    padding: 10px 0 20px;
+  }
+  .confirmation-layout {
+    display: grid;
+    grid-template-columns: 1.65fr 0.9fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .confirmation-card {
+    position: relative;
+    overflow: hidden;
+    padding: 48px;
+    border: 1px solid #36c3ff50;
+    border-radius: 15px;
+    background:
+      radial-gradient(ellipse at 90% 0, #36c3ff12, transparent 60%), #151515;
+  }
+  .confirmation-check {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 30px;
+    border: 1px solid #36c3ff70;
+    border-radius: 50%;
+    background: #36c3ff14;
+    color: var(--cyan);
+  }
+  .confirmation-check svg {
+    width: 28px;
+    height: 28px;
+  }
+  .confirmation-card h2 {
+    font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+  }
+  .confirmation-copy {
+    max-width: 62ch;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+  .confirmation-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 36px 0 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .confirmation-details[hidden] {
+    display: none;
+  }
+  .confirmation-details > div {
+    padding: 20px 22px;
+    background: #111;
+  }
+  .confirmation-details dt {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #888;
+  }
+  .confirmation-details dd {
+    margin: 8px 0 0;
+    font-family: "Syne", sans-serif;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #eee;
+  }
+  .confirmation-note {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .confirmation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .confirmation-side {
+    display: grid;
+    gap: 22px;
+  }
+  .side-card {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #151515;
+  }
+  .side-card .eyebrow {
+    font-size: 9px;
+    margin-bottom: 20px;
+  }
+  .side-card h3 {
+    font-size: 24px;
+  }
+  .side-card p:not(.eyebrow) {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .side-card .text-link {
+    margin-top: 20px;
+    font-size: 11px;
+  }
+  .next-steps-section {
+    border-block: 1px solid var(--line);
+    background: #141414;
+  }
+  .next-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .next-step {
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #151515;
+  }
+  .step-number {
+    display: block;
+    margin-bottom: 28px;
+    font-family: "Syne", sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: #36c3ff60;
+  }
+  .next-step h3,
+  .prep-card h3 {
+    font-size: 22px;
+  }
+  .next-step p {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .prep-card {
+    padding: 35px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #151515;
+  }
+  .prep-card .eyebrow {
+    font-size: 9px;
+    margin-bottom: 24px;
+  }
+  .prep-card ul {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  .prep-card li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b5b5bb;
+  }
+  .prep-card li::before {
+    content: "✓";
+    flex-shrink: 0;
+    color: var(--cyan);
+  }
+  @media (max-width: 991px) {
+    .confirmation-layout {
+      grid-template-columns: 1fr;
+    }
+    .confirmation-side {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+  @media (max-width: 767px) {
+    .confirmation-card {
+      padding: 30px 24px;
+    }
+    .confirmation-details {
+      grid-template-columns: 1fr;
+    }
+    .confirmation-side {
+      grid-template-columns: 1fr;
+    }
+    .next-steps-grid,
+    .prep-grid {
+      grid-template-columns: 1fr;
+    }
+    .next-step,
+    .prep-card,
+    .side-card {
+      padding: 26px 24px;
+    }
+  }
+</style>
