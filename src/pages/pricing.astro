@@ -1,4 +1,5 @@
 ---
+import GoogleRating from "../components/GoogleRating.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import Catalog from "../components/Catalog.astro";
@@ -17,12 +18,13 @@ import BookingCTA from "../components/BookingCTA.astro";
     eyebrow="PACKAGES & PRICING"
     intro="Eight packages. Defined inclusions. Choose your vehicle’s next refresh, reset or protective finish."
   />
+  <GoogleRating />
   <section class="service-packages">
     <div class="container">
       <Catalog filters />
       <p class="editorial-note">
         All amounts are starting prices in USD. Vehicle eligibility matters:
-        Silver is for sedans; Gold is for pickups and 3-row SUVs. Ceramic
+        Silver starts at $150 for cars and $180 for pickups; Gold is available for all vehicles, starting at $200 for cars and $220 for pickups. Contact us for SUV pricing. Ceramic
         pricing is supplied for cars and pickups only. Contact us for uncertain
         vehicle classifications and final pricing.
       </p>

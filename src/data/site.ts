@@ -11,7 +11,7 @@ export const business = {
 export const packages = [
   {
     name: "Silver Package",
-    vehicle: "Sedan only",
+    vehicle: "Cars $150 / Pickups $180",
     price: 150,
     duration: "1.5–2 hours",
     category: "Detailing",
@@ -20,12 +20,12 @@ export const packages = [
   },
   {
     name: "Gold Package",
-    vehicle: "Pickup / 3-row SUV only",
+    vehicle: "All vehicles · Cars $200 / Pickups $220 · Ask for SUV pricing",
     price: 200,
     duration: "2 hours",
     category: "Detailing",
     details:
-      "Everything in Silver, plus deep trunk or cargo-area cleaning for pickups and three-row SUVs.",
+      "Everything in Silver, plus deep trunk or cargo-area cleaning for any vehicle.",
   },
   {
     name: "Exterior Polish + Rim Cleaning",
@@ -95,8 +95,8 @@ export const services = [
     description:
       "Inside, outside. Every detail considered. From everyday maintenance to a comprehensive Platinum reset, choose the care your vehicle needs.",
     includes: [
-      "Silver: interior and exterior care for sedans",
-      "Gold: pickup and 3-row SUV care with deep cargo cleaning",
+      "Silver: interior and exterior care · Cars $150 / Pickups $180",
+      "Gold: all vehicles, with deep trunk or cargo cleaning · Cars $200 / Pickups $220",
       "Platinum: seat and headliner decontamination",
       "Platinum: full vacuum and engine bay cleaning",
     ],
@@ -165,7 +165,7 @@ export const cities = [
     context:
       "From the US-27 and SR-50 corridors to the Clermont Chain of Lakes, plan mobile care around your day.",
     focus: "Our Clermont home base",
-    copy: "Sedan maintenance, family SUVs and pickup care all start with the right package. Silver is designed for sedans, while Gold covers pickups and three-row SUVs. Platinum offers a more complete reset.",
+    copy: "Sedan maintenance, family SUVs and pickup care all start with the right package. Silver starts at $150 for cars and $180 for pickups. Gold is available for all vehicles, starting at $200 for cars and $220 for pickups; contact us for SUV pricing. Platinum offers a more complete reset.",
     detail:
       "Share your location and any gate instructions when requesting an appointment. We confirm address coverage and setup before your visit.",
   },
@@ -195,7 +195,7 @@ export const cities = [
     context:
       "Mobile detailing for Winter Garden, from the Plant Street area to neighborhoods around the West Orange Trail.",
     focus: "Room for the whole family",
-    copy: "Three-row SUVs need a package that accounts for their space. Gold includes deep cargo cleaning from $200; three-row Platinum starts at $450 with seat and headliner decontamination and engine bay cleaning.",
+    copy: "Three-row SUVs need a package that accounts for their space. Gold includes deep cargo cleaning; contact us for SUV pricing. Three-row Platinum starts at $450 with seat and headliner decontamination and engine bay cleaning.",
     detail:
       "Tell us your vehicle model and number of seating rows. The team will confirm the right package and address coverage before scheduling.",
   },
@@ -234,7 +234,7 @@ export const cities = [
 export const faqs = [
   {
     q: "How much does mobile detailing cost?",
-    a: "Silver starts at $150 for sedans. Gold starts at $200 for pickups and 3-row SUVs. Platinum starts at $350 for cars, $400 for SUVs and pickups, and $450 for 3-row SUVs. Exterior polish starts at $250 for cars and $300 for trucks.",
+    a: "Silver starts at $150 for cars and $180 for pickups. Gold is available for all vehicles, starting at $200 for cars and $220 for pickups. Contact us for SUV pricing. Platinum starts at $350 for cars, $400 for SUVs and pickups, and $450 for 3-row SUVs. Exterior polish starts at $250 for cars and $300 for trucks.",
   },
   {
     q: "Can ceramic coating be done at my home?",

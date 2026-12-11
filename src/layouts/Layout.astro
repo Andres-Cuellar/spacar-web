@@ -242,9 +242,8 @@ const navigation = [
       </div>
     </footer>
     <nav class="mobile-contact" aria-label="Quick contact">
-      <a href={business.call}>Call</a>
-      <a href={business.sms}>Text us</a>
-      <a href="/book/">Book a detail</a>
+      <a href={business.sms} aria-label={`Text us at ${business.phone}`}><span>Text us</span><small>{business.phone}</small></a>
+      <a href={business.call} aria-label={`Call ${business.phone}`}><span>Call</span><small>{business.phone}</small></a>
     </nav>
     <script src="../scripts/site.ts"></script>
     <script>

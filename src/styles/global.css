@@ -1646,7 +1646,7 @@ summary:focus-visible {
   }
   .site-footer {
     padding-top: 45px;
-    padding-bottom: 65px;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
   }
   .footer-top {
     align-items: flex-start;
@@ -1693,7 +1693,7 @@ summary:focus-visible {
     left: 0;
     right: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.4fr;
+    grid-template-columns: 1fr 1fr;
     z-index: 60;
     background: #171717f5;
     border-top: 1px solid #ffffff25;
@@ -3188,3 +3188,12 @@ html { scroll-padding-top:110px; }
 
 :root { --spacar-chat-bottom:20px; }
 @media(max-width:767px){:root{--spacar-chat-bottom:calc(88px + env(safe-area-inset-bottom));}}
+
+@media (max-width:767px) {
+  .mobile-contact a { display:flex; flex-direction:column; justify-content:center; gap:4px; min-height:60px; padding:10px 6px; font-size:17px; font-weight:700; border-radius:14px; }
+  .mobile-contact a:first-child { background:var(--pink, #ff299b); color:#111; }
+  .mobile-contact a small { font-size:11px; font-weight:600; }
+  .mobile-contact a:focus-visible { outline:3px solid white; outline-offset:2px; }
+  :root { --spacar-chat-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom)); }
+}

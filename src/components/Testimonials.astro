@@ -1,5 +1,6 @@
 ---
 import { testimonials, googleReviewsUrl, testimonialSourceUrl } from '../data/testimonials';
+import GoogleRating from "./GoogleRating.astro";
 const { standalone = false } = Astro.props;
 const rows = [testimonials.slice(0, 3), testimonials.slice(3, 6)];
 ---
@@ -15,6 +16,7 @@ const rows = [testimonials.slice(0, 3), testimonials.slice(3, 6)];
       <button type="button" class="reviews-motion" aria-label="Pause reviews" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
     </div>
   </div>
+  <GoogleRating />
   <div class="testimonials-rows">
     {rows.map((row, rowIndex) => <div class="testimonials-window">
       <div class:list={['testimonials-track', { 'testimonials-reverse': rowIndex === 1 }]}>

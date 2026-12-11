@@ -1,4 +1,5 @@
 ---
+import GoogleRating from "../../components/GoogleRating.astro";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Catalog from "../../components/Catalog.astro";
@@ -56,6 +57,7 @@ const schema = {
       compact
       action={false}
     />
+  <GoogleRating />
     <nav class="container service-navigation" aria-label="Detailing services">
       {services.map((item) => <a href={`/services/${item.slug}/`} aria-current={item.slug === service.slug ? "page" : undefined}>{item.name}</a>)}
     </nav>
@@ -92,7 +94,7 @@ const schema = {
           {service.slug === "interior-detailing" && (
             <p class="editorial-note">
               Interior care is included in our detailing packages. Starting from
-              $150 refers to the Silver sedan package, not a standalone
+              $150 refers to the Silver car package, not a standalone
               interior-only service.
             </p>
           )}

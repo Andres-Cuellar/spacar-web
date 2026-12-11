@@ -3,7 +3,8 @@ export const testimonialSourceUrl = 'https://spacardetailingllc.us/';
 
 // Summaries, not direct quotations. Each source entry displays five stars in
 // the Google/Trustindex section of SpaCar's previous website, checked 2026-11-28.
-// No current aggregate Google rating or review count has been verified.
+// Aggregate supplied by the business owner on 2026-12-11; not a live Google feed.
+export const googleReviewSummary = { rating: 4.7, count: 49 };
 export const testimonials = [
   { name: 'Jeniffer Ortigoza', initials: 'JO', rating: 5, summary: 'Appreciated the professional approach and would confidently recommend the service.' },
   { name: 'Hubert Salazar', initials: 'HS', rating: 5, summary: 'Praised Giobani and the team for their thorough work throughout the car, inside and outside.' },

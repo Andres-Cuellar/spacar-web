@@ -1,0 +1,18 @@
+---
+import { googleReviewsUrl, googleReviewSummary } from '../data/testimonials';
+---
+<div class="container google-rating-wrap">
+  <a class="google-rating" href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${googleReviewSummary.rating} out of 5 from ${googleReviewSummary.count} Google reviews. Read reviews on Google.`}>
+    <strong>{googleReviewSummary.rating}<span>/5</span></strong>
+    <span class="google-rating-copy"><span class="google-rating-stars" aria-hidden="true">★★★★<span>★</span></span><span>{googleReviewSummary.count} Google reviews</span></span>
+    <span class="google-rating-link">Read reviews ↗</span>
+  </a>
+</div>
+<style>
+.google-rating-wrap{padding-block:24px;}
+.google-rating{display:flex;align-items:center;gap:20px;width:fit-content;max-width:100%;padding:20px 24px;border:1px solid #ffffff30;border-radius:16px;background:#151515;color:#fff;}
+.google-rating strong{font-size:42px;line-height:1;letter-spacing:-.04em;}.google-rating strong span{font-size:16px;color:#aaa;letter-spacing:0;}
+.google-rating-copy{display:grid;gap:5px;font-size:13px;}.google-rating-stars{font-size:20px;letter-spacing:2px;color:#fbbc04;}.google-rating-stars>span{background:linear-gradient(90deg,#fbbc04 70%,#777 70%);background-clip:text;color:transparent;}
+.google-rating-link{font-size:12px;color:#36c3ff;}.google-rating:focus-visible{outline:2px solid #36c3ff;outline-offset:4px;}
+@media(max-width:480px){.google-rating{width:100%;gap:14px;padding:18px;flex-wrap:wrap;}.google-rating-link{margin-left:auto;}}
+</style>

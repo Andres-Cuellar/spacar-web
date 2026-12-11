@@ -27,12 +27,12 @@ export const packageContent: Record<
 > = {
   "Silver Package": {
     description:
-      "Your sedan looking brand new, without leaving home. Inside, we deep clean the dashboard, steering wheel, center console, doors, door jambs, and the areas between the doors. We vacuum the seats, upholstery, and trunk, leave every window spotless, and finish with an interior sun-protection coating so the Florida sun doesn't wear down your cabin. Outside, we hand wash with pH-neutral soap that's safe for your paint, clean the rims, shine the tires, and seal it all with a hydrophobic wax that repels water and leaves a shine you'll notice. The perfect maintenance detail to keep your car always looking its best.",
+      "Your vehicle looking brand new, without leaving home. Inside, we deep clean the dashboard, steering wheel, center console, doors, door jambs, and the areas between the doors. We vacuum the seats, upholstery, and trunk, leave every window spotless, and finish with an interior sun-protection coating so the Florida sun doesn't wear down your cabin. Outside, we hand wash with pH-neutral soap that's safe for your paint, clean the rims, shine the tires, and seal it all with a hydrophobic wax that repels water and leaves a shine you'll notice. The perfect maintenance detail to keep your car always looking its best.",
     includes: silver,
   },
   "Gold Package": {
     description:
-      "Everything in the Silver Package, built for bigger vehicles. You get the full interior and exterior clean, interior sun protection, a pH-neutral hand wash, and hydrophobic wax, plus a deep cleaning of the trunk or cargo area, where pickups and family SUVs collect the most. Ideal if you drive your truck or SUV every day and want it ready without losing an afternoon at the car wash.",
+      "Everything in the Silver Package, with extra care for any vehicle. You get the full interior and exterior clean, interior sun protection, a pH-neutral hand wash, and hydrophobic wax, plus a deep cleaning of the trunk or cargo area, where everyday dirt collects. Ideal if you drive your vehicle every day and want it ready without losing an afternoon at the car wash.",
     includes: [...silver, "Deep trunk / cargo-area cleaning"],
   },
   "Exterior Polish + Rim Cleaning": {

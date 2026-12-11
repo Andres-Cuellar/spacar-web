@@ -1,4 +1,6 @@
 ---
+import Testimonials from "../../components/Testimonials.astro";
+import GoogleRating from "../../components/GoogleRating.astro";
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Catalog from '../../components/Catalog.astro';
@@ -14,6 +16,7 @@ const description = `${offer.name} in Orlando & Clermont. ${offer.vehicle}. Star
 ---
 <Layout title={`${offer.name} | SpaCar Detailing Orlando & Clermont`} description={description} image={`/images/social/${page.socialImage || page.slug}.jpg`} imageAlt={`${offer.name} — illustrative vehicle image from SpaCar Detailing`}>
   <PageHero title={offer.name} eyebrow="MOBILE DETAILING · ORLANDO & CLERMONT" intro={`${offer.vehicle} · ${offer.duration} · At your home.`} compact action={false} />
+  <GoogleRating />
   <section class="service-packages"><div class="container">
     <Catalog packageName={offer.name} />
     <div class="package-page-description">
@@ -23,6 +26,7 @@ const description = `${offer.name} in Orlando & Clermont. ${offer.vehicle}. Star
       <a class="text-link" href="/pricing/">Compare all packages →</a>
     </div>
   </div></section>
+  <Testimonials />
 </Layout>
 <style>
 .package-page-description{max-width:800px;padding:36px 0;}.package-page-description h2{font-size:24px;margin:24px 0 16px;}.package-page-description p{line-height:1.8;color:#bbb;}.package-page-description .button{margin:24px 24px 0 0;}
