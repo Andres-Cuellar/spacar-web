@@ -16,6 +16,7 @@ dist/
 # Hosting output
 .vercel/
 .netlify/
+.wrangler/
 
 # Logs and OS files
 *.log
