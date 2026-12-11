@@ -1709,8 +1709,7 @@ summary:focus-visible {
     border-radius: 30px;
   }
   .mobile-contact a:last-child {
-    background: var(--cyan);
-    color: #111;
+    border-color: var(--cyan);
     font-weight: 700;
   }
   .page-hero {
@@ -3190,8 +3189,9 @@ html { scroll-padding-top:110px; }
 @media(max-width:767px){:root{--spacar-chat-bottom:calc(88px + env(safe-area-inset-bottom));}}
 
 @media (max-width:767px) {
-  .mobile-contact a { display:flex; flex-direction:column; justify-content:center; gap:4px; min-height:60px; padding:10px 6px; font-size:17px; font-weight:700; border-radius:14px; }
-  .mobile-contact a:first-child { background:var(--pink, #ff299b); color:#111; }
+  .mobile-contact a { display:flex; flex-direction:column; justify-content:center; gap:4px; min-height:60px; padding:10px 6px; font-size:17px; font-weight:700; border-radius:14px; background:#151515; color:#fff; }
+  .mobile-contact a:first-child { background:var(--pink, #ff299b); border-color:var(--pink, #ff299b); color:#fff; }
+  .mobile-contact a:last-child { background:var(--cyan); border-color:var(--cyan); color:#000; }
   .mobile-contact a small { font-size:11px; font-weight:600; }
   .mobile-contact a:focus-visible { outline:3px solid white; outline-offset:2px; }
   :root { --spacar-chat-bottom:calc(104px + env(safe-area-inset-bottom)); }
